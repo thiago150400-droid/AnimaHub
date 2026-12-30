@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google-site-verification" content="JioWmpgJV9JEeIKl6JX1thTtXochugiedxwcn-JG6mM" />
-    <title>AnimaHub — Divulgação de Animes, Séries e Filmes de Animação</title>
+    <title>AnimaHub — </title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter -->
@@ -23,11 +22,12 @@
                         sans: ['Inter', 'sans-serif'],
                     },
                     colors: {
-                        bgMain: '#0a0a0a',
-                        bgCard: '#161616',
-                        bgCardHover: '#1e1e1e',
+                        bgMain: '#050505',
+                        bgCard: '#111111',
+                        bgCardHover: '#1a1a1a',
+                        borderBase: '#262626',
                         brand: '#e50914',
-                        brandHover: '#ef4444',
+                        brandHover: '#ff1f2b',
                     }
                 }
             }
@@ -35,124 +35,97 @@
     </script>
 
     <style>
-        /* Estilos personalizados e scrollbar elegante */
         body {
-            background-color: #0a0a0a;
-            color: #f3f4f6;
+            background-color: #050505;
+            color: #f5f5f5;
             overflow-x: hidden;
         }
-
-        /* Ocultar barra de rolagem nos carrosséis mantendo a funcionalidade */
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-
-        /* Scrollbar global customizada */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0a0a0a;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #2a2a2a;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #e50914;
-        }
-
-        /* Animação suave de entrada para modais e toasts */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #262626; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #e50914; }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        .animate-fade-in {
-            animation: fadeIn 0.25s ease-out forwards;
-        }
+        .animate-fade-in { animation: fadeIn 0.25s ease-out forwards; }
     </style>
 </head>
-<body class="font-sans antialiased min-h-screen flex flex-col">
+<body class="font-sans antialiased min-h-screen flex flex-col bg-[#050505] text-neutral-100">
 
     <!-- HEADER FIXO -->
-    <header class="fixed top-0 left-0 right-0 z-40 bg-[#0a0a0a]/95 backdrop-blur-md border-b border-[#2a2a2a] transition-all">
+    <header class="fixed top-0 left-0 right-0 z-40 bg-[#050505]/92 backdrop-blur-md border-b border-[#262626] transition-all">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-            
-            <!-- Logo e Links -->
             <div class="flex items-center gap-6 lg:gap-8">
                 <a href="#" onclick="setFilter('inicio'); return false;" class="flex items-center gap-2.5 group shrink-0">
-                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand to-red-800 flex items-center justify-center shadow-lg shadow-brand/20 group-hover:scale-105 transition-transform">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#e50914] to-red-900 flex items-center justify-center shadow-lg shadow-[#e50914]/30 group-hover:scale-105 transition-transform">
                         <svg class="w-5 h-5 text-white fill-white" viewBox="0 0 24 24">
                             <path d="M8 5v14l11-7z"/>
                         </svg>
                     </div>
-                    <span class="text-xl font-black tracking-tight text-white">Anima<span class="text-brand">Hub</span></span>
+                    <span class="text-xl font-black tracking-tight text-white">Anima<span class="text-[#e50914]">Hub</span></span>
                 </a>
 
                 <nav class="hidden md:flex items-center gap-1">
                     <button data-filter="inicio" onclick="setFilter('inicio')" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold text-white bg-white/10 transition-colors">Início</button>
-                    <button data-filter="serie" onclick="setFilter('serie')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-gray-400 hover:text-white hover:bg-white/5 transition-colors">Séries</button>
-                    <button data-filter="filme" onclick="setFilter('filme')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-gray-400 hover:text-white hover:bg-white/5 transition-colors">Filmes</button>
-                    <button data-filter="alta" onclick="setFilter('alta')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-gray-400 hover:text-white hover:bg-white/5 transition-colors">Em Alta</button>
-                    <button data-filter="lista" onclick="setFilter('lista')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-gray-400 hover:text-white hover:bg-white/5 transition-colors flex items-center gap-1.5">
+                    <button data-filter="serie" onclick="setFilter('serie')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-neutral-400 hover:text-white hover:bg-white/5 transition-colors">Séries</button>
+                    <button data-filter="filme" onclick="setFilter('filme')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-neutral-400 hover:text-white hover:bg-white/5 transition-colors">Filmes</button>
+                    <button data-filter="alta" onclick="setFilter('alta')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-neutral-400 hover:text-white hover:bg-white/5 transition-colors">Em Alta</button>
+                    <button data-filter="lista" onclick="setFilter('lista')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-neutral-400 hover:text-white hover:bg-white/5 transition-colors flex items-center gap-1.5">
                         Minha Lista
-                        <span id="watchlistBadge" class="hidden text-[10px] font-bold bg-brand text-white px-1.5 py-0.5 rounded-full">0</span>
+                        <span id="watchlistBadge" class="hidden text-[10px] font-bold bg-[#e50914] text-white px-1.5 py-0.5 rounded-full">0</span>
                     </button>
-                    <button data-filter="upload" onclick="setFilter('upload')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-gray-400 hover:text-white hover:bg-white/5 transition-colors flex items-center gap-1.5">
+                    <button data-filter="upload" onclick="setFilter('upload')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-[#e50914] hover:text-white hover:bg-[#e50914]/20 transition-colors flex items-center gap-1.5">
                         <i data-lucide="upload-cloud" class="w-4 h-4"></i>
                         Upload
                     </button>
                 </nav>
             </div>
 
-            <!-- Busca e Botão Divulgar -->
             <div class="flex items-center gap-3 flex-1 justify-end max-w-md">
                 <div class="relative w-full max-w-xs hidden sm:block">
-                    <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                    <input 
-                        type="text" 
-                        id="searchInput" 
+                    <i data-lucide="search" class="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input
+                        type="text"
+                        id="searchInput"
                         oninput="handleSearch(this.value)"
-                        placeholder="Buscar anime, filme ou gênero..." 
-                        class="w-full bg-[#161616] text-sm text-white placeholder-gray-500 pl-9 pr-4 py-2 rounded-xl border border-[#2a2a2a] focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand transition-all"
+                        placeholder="Buscar animação, estúdio ou gênero..."
+                        class="w-full bg-[#111111] text-sm text-white placeholder-neutral-500 pl-9 pr-4 py-2 rounded-xl border border-[#262626] focus:border-[#e50914] focus:outline-none focus:ring-1 focus:ring-[#e50914] transition-all"
                     >
                 </div>
 
-                <button 
+                <button
                     onclick="setFilter('upload')"
-                    class="shrink-0 bg-brand hover:bg-brandHover text-white text-xs sm:text-sm font-bold px-3.5 sm:px-4 py-2 rounded-xl flex items-center gap-1.5 shadow-lg shadow-brand/20 transition-all active:scale-95"
+                    class="shrink-0 bg-[#e50914] hover:bg-[#ff1f2b] text-white text-xs sm:text-sm font-bold px-3.5 sm:px-4 py-2 rounded-xl flex items-center gap-1.5 shadow-lg shadow-[#e50914]/25 transition-all active:scale-95"
                 >
-                    <i data-lucide="upload" class="w-4 h-4"></i>
-                    <span class="hidden sm:inline">Enviar Obra</span>
+                    <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Publicar</span>
                     <span class="sm:hidden">Upload</span>
                 </button>
             </div>
         </div>
 
-        <!-- Barra de busca e filtros mobile -->
-        <div class="md:hidden px-4 pb-3 pt-1 flex flex-col gap-2 border-t border-[#2a2a2a] bg-[#0a0a0a]/95">
+        <!-- Barra mobile -->
+        <div class="md:hidden px-4 pb-3 pt-1 flex flex-col gap-2 border-t border-[#262626] bg-[#050505]/95">
             <div class="relative w-full sm:hidden">
-                <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                <input 
-                    type="text" 
-                    id="searchInputMobile" 
+                <i data-lucide="search" class="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <input
+                    type="text"
+                    id="searchInputMobile"
                     oninput="handleSearch(this.value)"
-                    placeholder="Buscar animações..." 
-                    class="w-full bg-[#161616] text-sm text-white placeholder-gray-500 pl-9 pr-4 py-1.5 rounded-lg border border-[#2a2a2a] focus:border-brand focus:outline-none"
+                    placeholder="Buscar animações..."
+                    class="w-full bg-[#111111] text-sm text-white placeholder-neutral-500 pl-9 pr-4 py-1.5 rounded-lg border border-[#262626] focus:border-[#e50914] focus:outline-none"
                 >
             </div>
             <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-                <button data-filter="inicio" onclick="setFilter('inicio')" class="nav-btn-mobile shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-white/10">Início</button>
-                <button data-filter="serie" onclick="setFilter('serie')" class="nav-btn-mobile shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium text-gray-400 bg-[#161616]">Séries</button>
-                <button data-filter="filme" onclick="setFilter('filme')" class="nav-btn-mobile shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium text-gray-400 bg-[#161616]">Filmes</button>
-                <button data-filter="alta" onclick="setFilter('alta')" class="nav-btn-mobile shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium text-gray-400 bg-[#161616]">Em Alta</button>
-                <button data-filter="lista" onclick="setFilter('lista')" class="nav-btn-mobile shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium text-gray-400 bg-[#161616]">Minha Lista</button>
-                <button data-filter="upload" onclick="setFilter('upload')" class="nav-btn-mobile shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium text-brand bg-brand/10 border border-brand/30 flex items-center gap-1">
+                <button data-filter="inicio" onclick="setFilter('inicio')" class="nav-btn-mobile shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-[#e50914]">Início</button>
+                <button data-filter="serie" onclick="setFilter('serie')" class="nav-btn-mobile shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium text-neutral-400 bg-[#111111] border border-[#262626]">Séries</button>
+                <button data-filter="filme" onclick="setFilter('filme')" class="nav-btn-mobile shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium text-neutral-400 bg-[#111111] border border-[#262626]">Filmes</button>
+                <button data-filter="alta" onclick="setFilter('alta')" class="nav-btn-mobile shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium text-neutral-400 bg-[#111111] border border-[#262626]">Em Alta</button>
+                <button data-filter="lista" onclick="setFilter('lista')" class="nav-btn-mobile shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium text-neutral-400 bg-[#111111] border border-[#262626]">Minha Lista</button>
+                <button data-filter="upload" onclick="setFilter('upload')" class="nav-btn-mobile shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-[#e50914] bg-[#e50914]/15 border border-[#e50914]/30 flex items-center gap-1">
                     <i data-lucide="upload-cloud" class="w-3.5 h-3.5"></i> Upload
                 </button>
             </div>
@@ -161,730 +134,410 @@
 
     <!-- CONTEÚDO PRINCIPAL -->
     <main class="flex-1 pt-28 md:pt-16">
-        
-        <!-- HERO BANNER COMPACTO (Exibido na aba Início sem busca ativa) -->
-        <section id="heroSection" class="relative w-full min-h-[340px] sm:min-h-[390px] flex items-end overflow-hidden border-b border-[#2a2a2a]">
-            <!-- Fundo cinematográfico dinâmico -->
-            <div id="heroBg" class="absolute inset-0 bg-gradient-to-br from-red-950 via-[#111111] to-[#0a0a0a] transition-all duration-700"></div>
-            
-            <!-- Arte SVG abstrata decorativa (nunca quebra e dá textura cinematográfica) -->
-            <svg class="absolute inset-0 w-full h-full opacity-20 pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+
+        <!-- HERO BANNER -->
+        <section id="heroSection" class="relative w-full min-h-[480px] sm:min-h-[540px] flex items-end overflow-hidden border-b border-[#262626]">
+            <div id="heroBg" class="absolute inset-0 bg-gradient-to-br from-red-950 via-[#111111] to-[#050505] transition-all duration-700"></div>
+            <svg class="absolute inset-0 w-full h-full opacity-25 pointer-events-none" xmlns="http://www.w3.org/2000/svg">
                 <defs>
                     <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
                         <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(229,9,20,0.22)" stroke-width="0.7"/>
                     </pattern>
-                </defs>
-                <rect width="100%" height="100%" fill="url(#grid)" />
-                <circle cx="80%" cy="35%" r="280" fill="url(#glowGrad)" opacity="0.5"/>
-                <defs>
                     <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
                         <stop offset="0%" stop-color="#e50914" stop-opacity="0.55"/>
-                        <stop offset="100%" stop-color="#0a0a0a" stop-opacity="0"/>
+                        <stop offset="100%" stop-color="#050505" stop-opacity="0"/>
                     </radialGradient>
                 </defs>
+                <rect width="100%" height="100%" fill="url(#grid)" />
+                <circle cx="80%" cy="35%" r="290" fill="url(#glowGrad)" opacity="0.6"/>
             </svg>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/70 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-[#050505] via-[#050505]/80 to-transparent"></div>
 
-            <!-- Gradiente de leitura -->
-            <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/75 to-transparent"></div>
-            <div class="absolute inset-0 bg-gradient-to-r from-[#0a0a0a] via-[#0a0a0a]/80 to-transparent"></div>
-
-            <!-- Conteúdo do Hero -->
-            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 w-full flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
-                <div class="max-w-2xl space-y-3">
-                    <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-wider">
-                        <span class="bg-brand text-white px-2.5 py-0.5 rounded-md shadow-md shadow-brand/30">Em Destaque</span>
-                        <span id="heroType" class="bg-white/10 backdrop-blur-sm text-gray-200 px-2.5 py-0.5 rounded-md border border-white/10">Série</span>
-                        <span id="heroYear" class="text-gray-300 px-1.5 py-0.5">2025</span>
-                        <span class="flex items-center gap-1 text-red-400 bg-black/50 px-2 py-0.5 rounded-md">
-                            <i data-lucide="star" class="w-3 h-3 fill-red-400"></i>
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 w-full flex flex-col md:flex-row items-start md:items-end justify-between gap-8">
+                <div class="max-w-2xl space-y-4">
+                    <div class="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider">
+                        <span class="bg-[#e50914] text-white px-2.5 py-1 rounded-md shadow-md shadow-[#e50914]/30">Em Destaque</span>
+                        <span id="heroType" class="bg-white/10 backdrop-blur-sm text-neutral-200 px-2.5 py-1 rounded-md border border-white/10">Série</span>
+                        <span id="heroYear" class="text-neutral-300 px-2 py-1">2026</span>
+                        <span class="flex items-center gap-1 text-red-400 bg-black/60 px-2 py-1 rounded-md border border-red-500/25">
+                            <i data-lucide="star" class="w-3.5 h-3.5 fill-[#e50914] text-[#e50914]"></i>
                             <span id="heroRating">4.9</span>
                         </span>
                     </div>
-
-                    <h1 id="heroTitle" class="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight tracking-tight drop-shadow-lg">
-                        Carregando...
-                    </h1>
-
-                    <div id="heroTags" class="flex flex-wrap gap-1.5"></div>
-
-                    <p id="heroSynopsis" class="text-gray-300 text-xs sm:text-sm leading-relaxed line-clamp-2 max-w-xl">
-                        Carregando sinopse...
-                    </p>
-
-                    <div class="flex flex-wrap items-center gap-2.5 pt-1">
-                        <button id="heroPlayBtn" class="bg-brand hover:bg-brandHover text-white text-sm font-bold px-5 py-2.5 rounded-xl flex items-center gap-2 shadow-xl shadow-brand/25 transition-all hover:scale-[1.02] active:scale-95">
-                            <i data-lucide="play" class="w-4 h-4 fill-white"></i>
-                            Assistir Agora
+                    <h1 id="heroTitle" class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight tracking-tight drop-shadow-lg">Carregando...</h1>
+                    <div id="heroTags" class="flex flex-wrap gap-2"></div>
+                    <p id="heroSynopsis" class="text-neutral-300 text-sm sm:text-base leading-relaxed line-clamp-3 max-w-xl">Carregando sinopse...</p>
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <button id="heroPlayBtn" class="bg-[#e50914] hover:bg-[#ff1f2b] text-white font-bold px-6 py-3.5 rounded-xl flex items-center gap-2 shadow-xl shadow-[#e50914]/25 transition-all hover:scale-[1.02] active:scale-95">
+                            <i data-lucide="play" class="w-5 h-5 fill-white"></i>
+                            Assistir
                         </button>
-                        <button id="heroListBtn" class="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white text-sm font-semibold px-4 py-2.5 rounded-xl border border-white/15 flex items-center gap-2 transition-all active:scale-95">
-                            <i data-lucide="bookmark" class="w-4 h-4"></i>
+                        <button id="heroListBtn" class="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white font-semibold px-5 py-3.5 rounded-xl border border-white/15 flex items-center gap-2 transition-all active:scale-95">
+                            <i data-lucide="bookmark" class="w-5 h-5"></i>
                             <span>+ Minha Lista</span>
                         </button>
                     </div>
                 </div>
-
-                <!-- Mini poster decorativo no desktop -->
-                <div id="heroPosterPreview" class="hidden md:flex w-36 lg:w-44 aspect-[2/3] rounded-xl border border-white/15 shadow-2xl shadow-black/80 overflow-hidden shrink-0 transform rotate-2 hover:rotate-0 transition-transform duration-500 cursor-pointer relative group">
-                    <!-- Preenchido via JS -->
-                </div>
+                <div id="heroPosterPreview" class="hidden md:flex w-48 lg:w-56 aspect-[2/3] rounded-2xl border border-white/15 shadow-2xl shadow-black/90 overflow-hidden shrink-0 transform rotate-2 hover:rotate-0 transition-transform duration-500 cursor-pointer relative group"></div>
             </div>
         </section>
 
         <!-- ÁREA DO CATÁLOGO -->
-        <div id="catalogContainer" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
-            <!-- Renderizado dinamicamente via JS -->
-        </div>
-
-        <!-- SEÇÃO / ABA DE UPLOAD DE CRIADORES -->
-        <section id="uploadSection" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10 animate-fade-in">
-            <!-- Cabeçalho -->
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-gray-800/80 pb-6">
-                <div>
-                    <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand bg-brand/10 border border-brand/30 px-2.5 py-1 rounded-full mb-2">
-                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Área do Criador
-                    </span>
-                    <h1 class="text-3xl sm:text-4xl font-black text-white tracking-tight">Enviar Nova Obra</h1>
-                    <p class="text-sm text-gray-400 mt-1">Publique seu filme ou série independente diretamente no AnimaHub e escolha se o acesso será gratuito ou pago.</p>
-                </div>
-            </div>
-
-            <!-- Grid Formulário + Preview da Capa -->
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                <!-- Formulário -->
-                <form id="uploadForm" onsubmit="handleUploadSubmit(event)" class="lg:col-span-2 bg-[#151a24] p-6 sm:p-8 rounded-2xl border border-gray-800/80 space-y-5 shadow-xl">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-300 mb-1.5">Título da Animação *</label>
-                            <input type="text" id="upTitle" required oninput="updateUploadPreview()" placeholder="Ex: Lendas do Cerrado" class="w-full bg-[#0b0e14] text-sm text-white px-3.5 py-2.5 rounded-xl border border-gray-700 focus:border-brand focus:outline-none">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-300 mb-1.5">Criador / Estúdio *</label>
-                            <input type="text" id="upStudio" required oninput="updateUploadPreview()" placeholder="Ex: Estúdio Sol" class="w-full bg-[#0b0e14] text-sm text-white px-3.5 py-2.5 rounded-xl border border-gray-700 focus:border-brand focus:outline-none">
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-300 mb-1.5">Tipo *</label>
-                            <select id="upType" onchange="updateUploadPreview()" class="w-full bg-[#0b0e14] text-sm text-white px-3.5 py-2.5 rounded-xl border border-gray-700 focus:border-brand focus:outline-none">
-                                <option value="serie">Série Original</option>
-                                <option value="filme">Filme Autoral</option>
-                                <option value="curta">Curta-Metragem</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-300 mb-1.5">Ano de Lançamento</label>
-                            <input type="number" id="upYear" value="2026" min="1950" max="2035" oninput="updateUploadPreview()" class="w-full bg-[#0b0e14] text-sm text-white px-3.5 py-2.5 rounded-xl border border-gray-700 focus:border-brand focus:outline-none">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-300 mb-1.5">Duração / Episódios</label>
-                            <input type="text" id="upDuration" placeholder="Ex: 12 eps ou 1h 45m" class="w-full bg-[#0b0e14] text-sm text-white px-3.5 py-2.5 rounded-xl border border-gray-700 focus:border-brand focus:outline-none">
-                        </div>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-semibold text-gray-300 mb-1.5">Gêneros / Tags (separados por vírgula) *</label>
-                        <input type="text" id="upGenres" required placeholder="Ação, Fantasia, Sci-Fi" class="w-full bg-[#0b0e14] text-sm text-white px-3.5 py-2.5 rounded-xl border border-gray-700 focus:border-brand focus:outline-none">
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-semibold text-gray-300 mb-1.5">Sinopse / Descrição *</label>
-                        <textarea id="upSynopsis" required rows="3" placeholder="Conte a história da sua animação sem spoilers..." class="w-full bg-[#0b0e14] text-sm text-white px-3.5 py-2.5 rounded-xl border border-gray-700 focus:border-brand focus:outline-none resize-none"></textarea>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-300 mb-1.5">URL da Capa (Thumbnail)</label>
-                            <input type="url" id="upCover" oninput="updateUploadPreview()" placeholder="https://.../capa.jpg (opcional)" class="w-full bg-[#0b0e14] text-sm text-white px-3.5 py-2.5 rounded-xl border border-gray-700 focus:border-brand focus:outline-none">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-300 mb-1.5">URL do Vídeo / Trailer (YouTube ou .mp4) *</label>
-                            <input type="url" id="upVideoUrl" required placeholder="https://youtube.com/... ou .mp4" class="w-full bg-[#0b0e14] text-sm text-white px-3.5 py-2.5 rounded-xl border border-gray-700 focus:border-brand focus:outline-none">
-                        </div>
-                    </div>
-
-                    <!-- Monetização / Preço -->
-                    <div class="bg-[#0b0e14] p-4 rounded-xl border border-gray-800 space-y-3">
-                        <label class="block text-xs font-bold uppercase tracking-wider text-gray-300">Monetização e Acesso</label>
-                        <div class="grid grid-cols-2 gap-3">
-                            <label class="cursor-pointer">
-                                <input type="radio" name="upAccess" value="free" checked onchange="togglePriceField()" class="peer sr-only">
-                                <div class="p-3 rounded-xl border border-gray-700 peer-checked:border-emerald-500 peer-checked:bg-emerald-500/10 flex items-center gap-2.5 transition-all">
-                                    <i data-lucide="unlock" class="w-4 h-4 text-emerald-400"></i>
-                                    <div>
-                                        <p class="text-sm font-bold text-white">Gratuito</p>
-                                        <p class="text-[11px] text-gray-400">Acesso livre para todos</p>
-                                    </div>
-                                </div>
-                            </label>
-                            <label class="cursor-pointer">
-                                <input type="radio" name="upAccess" value="paid" onchange="togglePriceField()" class="peer sr-only">
-                                <div class="p-3 rounded-xl border border-gray-700 peer-checked:border-brand peer-checked:bg-brand/10 flex items-center gap-2.5 transition-all">
-                                    <i data-lucide="lock" class="w-4 h-4 text-brand"></i>
-                                    <div>
-                                        <p class="text-sm font-bold text-white">Pago</p>
-                                        <p class="text-[11px] text-gray-400">Defina um preço em R$</p>
-                                    </div>
-                                </div>
-                            </label>
-                        </div>
-
-                        <div id="upPriceContainer" class="hidden pt-2">
-                            <label class="block text-xs font-semibold text-gray-300 mb-1.5">Preço de Acesso (R$) *</label>
-                            <div class="relative max-w-xs">
-                                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-brand">R$</span>
-                                <input type="number" id="upPrice" step="0.01" min="1" value="19.90" oninput="updateUploadPreview()" class="w-full bg-[#151a24] text-sm font-bold text-white pl-10 pr-4 py-2.5 rounded-xl border border-gray-700 focus:border-brand focus:outline-none">
-                            </div>
-                            <div class="mt-3">
-                                <label class="block text-xs font-semibold text-gray-300 mb-1.5">Link de Pagamento / Chave PIX (opcional)</label>
-                                <input type="text" id="upPaymentLink" placeholder="Ex: https://pix.me/... ou email@criador.com" class="w-full bg-[#151a24] text-sm text-white px-3.5 py-2.5 rounded-xl border border-gray-700 focus:border-brand focus:outline-none">
-                            </div>
-                        </div>
-                    </div>
-
-                    <label class="flex items-start gap-2.5 text-xs text-gray-300 bg-[#0b0e14] p-3.5 rounded-xl border border-gray-800 cursor-pointer">
-                        <input type="checkbox" id="upCopyrightCheck" required class="mt-0.5 accent-brand w-4 h-4 rounded shrink-0">
-                        <span>Declaro que sou o criador original ou detenho todos os direitos autorais e de distribuição desta animação para publicação no AnimaHub.</span>
-                    </label>
-
-                    <div class="flex justify-end pt-2">
-                        <button type="submit" class="w-full sm:w-auto bg-brand hover:bg-brandHover text-white font-bold text-sm px-6 py-3 rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-brand/25 transition-all active:scale-95">
-                            <i data-lucide="send" class="w-4 h-4"></i>
-                            Publicar Obra no AnimaHub
-                        </button>
-                    </div>
-                </form>
-
-                <!-- Preview da Capa em Tempo Real -->
-                <div class="space-y-3">
-                    <h3 class="text-sm font-bold text-gray-300 flex items-center gap-2">
-                        <i data-lucide="eye" class="w-4 h-4 text-brand"></i> Preview no Catálogo
-                    </h3>
-                    <div id="uploadPreviewCard" class="bg-[#151a24] rounded-2xl overflow-hidden border border-gray-800 shadow-2xl max-w-[280px] mx-auto lg:mx-0">
-                        <!-- Preenchido via JS -->
-                    </div>
-                    <p class="text-[11px] text-gray-500 max-w-[280px] mx-auto lg:mx-0">
-                        Se não informar uma URL de capa, geramos um visual estilizado automaticamente com as cores do AnimaHub.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Meus Envios -->
-            <div class="space-y-5 pt-6 border-t border-gray-800/80">
-                <div class="flex items-center justify-between">
-                    <h2 class="text-2xl font-extrabold text-white flex items-center gap-2.5">
-                        <span class="w-1.5 h-6 bg-brand rounded-full"></span>
-                        Meus Envios
-                        <span id="myUploadsCount" class="text-sm font-medium text-gray-400">(0)</span>
-                    </h2>
-                </div>
-                <div id="myUploadsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    <!-- Renderizado via JS -->
-                </div>
-            </div>
-        </section>
-
+        <div id="catalogContainer" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12"></div>
     </main>
 
     <!-- FOOTER -->
-    <footer class="border-t border-gray-800/80 bg-[#080a0f] mt-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500">
+    <footer class="border-t border-[#262626] bg-[#050505] mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-neutral-500">
             <div class="flex items-center gap-2">
-                <div class="w-6 h-6 rounded-md bg-brand flex items-center justify-center">
+                <div class="w-6 h-6 rounded-md bg-[#e50914] flex items-center justify-center">
                     <svg class="w-3.5 h-3.5 text-white fill-white" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                 </div>
-                <span class="font-bold text-gray-300">AnimaHub</span>
-                <span>— Plataforma comunitária de divulgação de animações.</span>
+                <span class="font-bold text-neutral-200">AnimaHub</span>
+                <span>— Plataforma comunitária de animações originais e independentes.</span>
             </div>
-            <p class="text-xs text-gray-600 text-center sm:text-right">
-                Plataforma dedicada exclusivamente a animações independentes, originais e autorais. Conteúdo comercial protegido por direitos autorais não é hospedado aqui.
+            <p class="text-xs text-neutral-600 text-center sm:text-right">
+                Vídeos enviados diretamente ficam salvos localmente no seu navegador (IndexedDB).
             </p>
         </div>
     </footer>
 
-    <!-- MODAL ESTILO YOUTUBE (DETALHES, TRAILER, LIKES E COMENTÁRIOS) -->
-    <div id="detailModal" class="fixed inset-0 z-50 hidden items-start justify-center bg-black/85 backdrop-blur-sm overflow-y-auto p-0 sm:p-4 md:p-6">
-        <div class="bg-[#0f131c] w-full max-w-5xl sm:rounded-2xl border border-gray-800 shadow-2xl overflow-hidden my-0 sm:my-6 animate-fade-in relative">
-            
-            <!-- Botão Fechar -->
-            <button onclick="closeDetailModal()" class="absolute top-3 right-3 z-30 w-9 h-9 rounded-full bg-black/70 hover:bg-brand text-white flex items-center justify-center backdrop-blur-md transition-colors border border-white/10">
+    <!-- MODAL DE DETALHES / PLAYER -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden items-start justify-center bg-black/90 backdrop-blur-sm overflow-y-auto p-0 sm:p-4 md:p-6">
+        <div class="bg-[#111111] w-full max-w-5xl sm:rounded-2xl border border-[#262626] shadow-2xl overflow-hidden my-0 sm:my-6 animate-fade-in relative">
+            <button onclick="closeDetailModal()" class="absolute top-3 right-3 z-30 w-9 h-9 rounded-full bg-black/80 hover:bg-[#e50914] text-white flex items-center justify-center backdrop-blur-md transition-colors border border-white/10">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
 
-            <!-- Player de Vídeo (Estilo YouTube) -->
-            <div class="relative w-full aspect-video bg-black" id="playerContainer">
-                <!-- Preenchido via JS (iframe do YouTube ou capa clicável) -->
-            </div>
+            <div class="relative w-full aspect-video bg-black" id="playerContainer"></div>
 
-            <!-- Conteúdo abaixo do vídeo -->
             <div class="p-5 sm:p-7 space-y-6">
-                
-                <!-- Título e Barra de Ações (Estilo YouTube) -->
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-gray-800/80 pb-5">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#262626] pb-5">
                     <div class="space-y-1.5">
                         <div class="flex flex-wrap items-center gap-2">
-                            <span id="modalTypeBadge" class="text-[11px] font-bold uppercase tracking-wider bg-brand/20 text-brand border border-brand/30 px-2 py-0.5 rounded-md">Série</span>
-                            <span id="modalPriceBadge" class="text-[11px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-md">GRÁTIS</span>
-                            <span id="modalRatingBadge" class="text-xs font-semibold text-amber-400 flex items-center gap-1">
-                                <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i> 4.9
+                            <span id="modalTypeBadge" class="text-[11px] font-bold uppercase tracking-wider bg-[#e50914]/20 text-[#e50914] border border-[#e50914]/30 px-2 py-0.5 rounded-md">Série</span>
+                            <span id="modalRatingBadge" class="text-xs font-semibold text-red-400 flex items-center gap-1">
+                                <i data-lucide="star" class="w-3.5 h-3.5 fill-[#e50914] text-[#e50914]"></i> 4.9
                             </span>
-                            <span id="modalYearText" class="text-xs text-gray-400">2025</span>
-                            <span id="modalDurationText" class="text-xs text-gray-400 hidden"></span>
+                            <span id="modalYearText" class="text-xs text-neutral-400">2026</span>
                         </div>
                         <h2 id="modalTitle" class="text-2xl sm:text-3xl font-black text-white">Título da Animação</h2>
-                        <p id="modalViews" class="text-xs text-gray-400">1,2 mi de visualizações • Divulgado pela comunidade</p>
+                        <p id="modalViews" class="text-xs text-neutral-400">128 mil visualizações • Divulgado pela comunidade</p>
                     </div>
 
-                    <!-- Botões de Interação -->
                     <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-                        <button id="modalLikeBtn" onclick="toggleLikeCurrent()" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1a2130] hover:bg-[#232c40] border border-gray-700/80 text-sm font-semibold text-gray-200 transition-all active:scale-95">
+                        <button id="modalLikeBtn" onclick="toggleLikeCurrent()" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1a1a1a] hover:bg-[#262626] border border-[#262626] text-sm font-semibold text-neutral-200 transition-all active:scale-95">
                             <i data-lucide="thumbs-up" class="w-4 h-4"></i>
                             <span id="modalLikeCount">0</span>
                         </button>
-
-                        <button id="modalWatchlistBtn" onclick="toggleWatchlistCurrent()" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1a2130] hover:bg-[#232c40] border border-gray-700/80 text-sm font-semibold text-gray-200 transition-all active:scale-95">
+                        <button id="modalWatchlistBtn" onclick="toggleWatchlistCurrent()" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1a1a1a] hover:bg-[#262626] border border-[#262626] text-sm font-semibold text-neutral-200 transition-all active:scale-95">
                             <i data-lucide="bookmark" class="w-4 h-4"></i>
                             <span id="modalWatchlistText">Salvar na Lista</span>
                         </button>
-
-                        <button onclick="shareCurrent()" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1a2130] hover:bg-[#232c40] border border-gray-700/80 text-sm font-semibold text-gray-200 transition-all active:scale-95">
+                        <button onclick="shareCurrent()" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1a1a1a] hover:bg-[#262626] border border-[#262626] text-sm font-semibold text-neutral-200 transition-all active:scale-95">
                             <i data-lucide="share-2" class="w-4 h-4"></i>
                             <span>Compartilhar</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- Box de Descrição Expansível -->
-                <div class="bg-[#151a24] rounded-xl p-4 border border-gray-800/80 space-y-3">
-                    <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-semibold text-gray-300">
-                        <span>Estúdio: <span id="modalStudio" class="text-white">Ufotable</span></span>
-                        <span>Onde assistir: <span id="modalWhere" class="text-brand">Crunchyroll</span></span>
+                <div class="bg-[#050505] rounded-xl p-4 border border-[#262626] space-y-3">
+                    <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-semibold text-neutral-300">
+                        <span>Estúdio: <span id="modalStudio" class="text-white">Estúdio Independente</span></span>
+                        <span>Onde assistir: <span id="modalWhere" class="text-[#e50914]">Exclusivo no AnimaHub</span></span>
                     </div>
                     <div id="modalTags" class="flex flex-wrap gap-1.5"></div>
-                    <p id="modalSynopsis" class="text-sm text-gray-300 leading-relaxed line-clamp-2 transition-all"></p>
-                    <button id="toggleDescBtn" onclick="toggleDescription()" class="text-xs font-bold text-white hover:text-brand transition-colors">
-                        Mostrar mais
-                    </button>
+                    <p id="modalSynopsis" class="text-sm text-neutral-300 leading-relaxed line-clamp-2 transition-all"></p>
+                    <button id="toggleDescBtn" onclick="toggleDescription()" class="text-xs font-bold text-white hover:text-[#e50914] transition-colors">Mostrar mais</button>
                 </div>
 
-                <!-- SEÇÃO DE COMENTÁRIOS INTERATIVA -->
                 <div class="space-y-5 pt-2">
                     <div class="flex items-center gap-2">
-                        <i data-lucide="message-square" class="w-5 h-5 text-brand"></i>
-                        <h3 class="text-lg font-bold text-white">Comentários <span id="commentsCount" class="text-sm font-medium text-gray-400">(0)</span></h3>
+                        <i data-lucide="message-square" class="w-5 h-5 text-[#e50914]"></i>
+                        <h3 class="text-lg font-bold text-white">Comentários <span id="commentsCount" class="text-sm font-medium text-neutral-400">(0)</span></h3>
                     </div>
 
-                    <!-- Formulário para novo comentário -->
-                    <form onsubmit="handleCommentSubmit(event)" class="bg-[#151a24] p-4 rounded-xl border border-gray-800/80 space-y-3">
-                        <div class="flex items-center justify-between flex-wrap gap-2">
-                            <span class="text-xs font-semibold text-gray-400">Sua avaliação:</span>
-                            <div id="starRatingInput" class="flex items-center gap-1">
-                                <button type="button" onclick="setCommentRating(1)" class="star-btn text-amber-400 text-lg hover:scale-110 transition-transform" data-star="1">★</button>
-                                <button type="button" onclick="setCommentRating(2)" class="star-btn text-amber-400 text-lg hover:scale-110 transition-transform" data-star="2">★</button>
-                                <button type="button" onclick="setCommentRating(3)" class="star-btn text-amber-400 text-lg hover:scale-110 transition-transform" data-star="3">★</button>
-                                <button type="button" onclick="setCommentRating(4)" class="star-btn text-amber-400 text-lg hover:scale-110 transition-transform" data-star="4">★</button>
-                                <button type="button" onclick="setCommentRating(5)" class="star-btn text-amber-400 text-lg hover:scale-110 transition-transform" data-star="5">★</button>
-                            </div>
-                        </div>
+                    <form onsubmit="handleCommentSubmit(event)" class="bg-[#050505] p-4 rounded-xl border border-[#262626] space-y-3">
                         <div class="flex flex-col sm:flex-row gap-3">
-                            <input 
-                                type="text" 
-                                id="commentAuthor" 
-                                placeholder="Seu nome (opcional)" 
-                                class="sm:w-48 bg-[#0b0e14] text-sm text-white placeholder-gray-500 px-3.5 py-2 rounded-lg border border-gray-700/80 focus:border-brand focus:outline-none"
-                            >
-                            <input 
-                                type="text" 
-                                id="commentText" 
-                                required
-                                placeholder="Escreva o que achou dessa animação autoral..." 
-                                class="flex-1 bg-[#0b0e14] text-sm text-white placeholder-gray-500 px-3.5 py-2 rounded-lg border border-gray-700/80 focus:border-brand focus:outline-none"
-                            >
+                            <input type="text" id="commentAuthor" placeholder="Seu nome (opcional)" class="sm:w-48 bg-[#111111] text-sm text-white placeholder-neutral-500 px-3.5 py-2 rounded-lg border border-[#262626] focus:border-[#e50914] focus:outline-none">
+                            <input type="text" id="commentText" required placeholder="Escreva o que achou dessa animação..." class="flex-1 bg-[#111111] text-sm text-white placeholder-neutral-500 px-3.5 py-2 rounded-lg border border-[#262626] focus:border-[#e50914] focus:outline-none">
                         </div>
                         <div class="flex justify-end">
-                            <button type="submit" class="bg-brand hover:bg-brandHover text-white text-xs font-bold px-4 py-2 rounded-lg transition-colors active:scale-95">
-                                Comentar
-                            </button>
+                            <button type="submit" class="bg-[#e50914] hover:bg-[#ff1f2b] text-white text-xs font-bold px-4 py-2 rounded-lg transition-colors active:scale-95">Comentar</button>
                         </div>
                     </form>
 
-                    <!-- Lista de comentários -->
-                    <div id="commentsList" class="space-y-3">
-                        <!-- Renderizado via JS -->
-                    </div>
+                    <div id="commentsList" class="space-y-3"></div>
                 </div>
-
             </div>
         </div>
     </div>
 
-    <!-- MODAL "+ DIVULGAR ANIMAÇÃO" -->
-    <div id="publishModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4 overflow-y-auto">
-        <div class="bg-[#151a24] w-full max-w-lg rounded-2xl border border-gray-800 shadow-2xl overflow-hidden animate-fade-in">
-            <div class="flex items-center justify-between px-6 py-4 border-b border-gray-800">
-                <div class="flex items-center gap-2">
-                    <i data-lucide="sparkles" class="w-5 h-5 text-brand"></i>
-                    <h2 class="text-lg font-bold text-white">Divulgar Nova Animação</h2>
-                </div>
-                <button onclick="closePublishModal()" class="text-gray-400 hover:text-white transition-colors">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-
-            <form onsubmit="handlePublishSubmit(event)" class="p-6 space-y-4">
-                <div>
-                    <label class="block text-xs font-semibold text-gray-300 mb-1.5">Título da obra *</label>
-                    <input type="text" id="pubTitle" required placeholder="Ex: Solo Leveling" class="w-full bg-[#0b0e14] text-sm text-white px-3.5 py-2.5 rounded-xl border border-gray-700 focus:border-brand focus:outline-none">
-                </div>
-
-                <div class="grid grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-semibold text-gray-300 mb-1.5">Formato *</label>
-                        <select id="pubType" class="w-full bg-[#0b0e14] text-sm text-white px-3.5 py-2.5 rounded-xl border border-gray-700 focus:border-brand focus:outline-none">
-                            <option value="serie">Série</option>
-                            <option value="filme">Filme</option>
-                        </select>
+    <!-- MODAL DE CONFIRMAÇÃO DE COMPRA / DESBLOQUEIO -->
+    <div id="unlockModal" class="fixed inset-0 z-[55] hidden items-center justify-center bg-black/90 backdrop-blur-sm p-4">
+        <div class="bg-[#111111] w-full max-w-md rounded-2xl border border-[#262626] shadow-2xl overflow-hidden animate-fade-in">
+            <div class="p-6 space-y-5">
+                <div class="flex items-start justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-[#e50914]/15 border border-[#e50914]/40 flex items-center justify-center text-[#e50914] shrink-0">
+                            <i data-lucide="lock-open" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-extrabold text-white">Desbloquear Acesso</h3>
+                            <p class="text-xs text-neutral-400">Confirmação de apoio ao criador (simulação)</p>
+                        </div>
                     </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-gray-300 mb-1.5">Ano</label>
-                        <input type="number" id="pubYear" value="2025" min="1980" max="2030" class="w-full bg-[#0b0e14] text-sm text-white px-3.5 py-2.5 rounded-xl border border-gray-700 focus:border-brand focus:outline-none">
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-semibold text-gray-300 mb-1.5">Gêneros (vírgula) *</label>
-                        <input type="text" id="pubGenres" required placeholder="Ação, Fantasia" class="w-full bg-[#0b0e14] text-sm text-white px-3.5 py-2.5 rounded-xl border border-gray-700 focus:border-brand focus:outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-gray-300 mb-1.5">Estúdio</label>
-                        <input type="text" id="pubStudio" placeholder="Ex: MAPPA" class="w-full bg-[#0b0e14] text-sm text-white px-3.5 py-2.5 rounded-xl border border-gray-700 focus:border-brand focus:outline-none">
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-gray-300 mb-1.5">Link do Trailer no YouTube</label>
-                    <input type="url" id="pubTrailer" placeholder="https://www.youtube.com/watch?v=..." class="w-full bg-[#0b0e14] text-sm text-white px-3.5 py-2.5 rounded-xl border border-gray-700 focus:border-brand focus:outline-none">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-gray-300 mb-1.5">Onde assistir oficialmente</label>
-                    <input type="text" id="pubWhere" placeholder="Ex: Crunchyroll, Netflix" class="w-full bg-[#0b0e14] text-sm text-white px-3.5 py-2.5 rounded-xl border border-gray-700 focus:border-brand focus:outline-none">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-gray-300 mb-1.5">Sinopse *</label>
-                    <textarea id="pubSynopsis" required rows="3" placeholder="Conte um pouco sobre a história sem spoilers..." class="w-full bg-[#0b0e14] text-sm text-white px-3.5 py-2.5 rounded-xl border border-gray-700 focus:border-brand focus:outline-none resize-none"></textarea>
-                </div>
-
-                <div class="flex items-center justify-end gap-3 pt-2">
-                    <button type="button" onclick="closePublishModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-400 hover:text-white transition-colors">Cancelar</button>
-                    <button type="submit" class="bg-brand hover:bg-brandHover text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow-lg shadow-brand/20 transition-all active:scale-95">
-                        Publicar no Catálogo
+                    <button onclick="closeUnlockModal()" class="text-neutral-400 hover:text-white transition-colors">
+                        <i data-lucide="x" class="w-5 h-5"></i>
                     </button>
                 </div>
-            </form>
-        </div>
-    </div>
 
-    <!-- MODAL DE CHECKOUT SIMULADO (COMPRA DE OBRA PAGA) -->
-    <div id="checkoutModal" class="fixed inset-0 z-[55] hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
-        <div class="bg-[#151a24] w-full max-w-md rounded-2xl border border-brand/40 shadow-2xl overflow-hidden animate-fade-in">
-            <div class="flex items-center justify-between px-6 py-4 border-b border-gray-800 bg-[#0f131c]">
-                <div class="flex items-center gap-2">
-                    <i data-lucide="shield-check" class="w-5 h-5 text-brand"></i>
-                    <h2 class="text-base font-bold text-white">Desbloquear Obra</h2>
-                </div>
-                <button onclick="closeCheckoutModal()" class="text-gray-400 hover:text-white transition-colors">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-            <div class="p-6 space-y-5">
-                <div class="bg-[#0b0e14] p-4 rounded-xl border border-gray-800 flex items-center justify-between gap-3">
-                    <div class="min-w-0">
-                        <p class="text-[11px] uppercase tracking-wider text-gray-400 font-semibold">Você está comprando</p>
-                        <p id="checkoutTitle" class="text-base font-bold text-white truncate">Título da Obra</p>
+                <div class="bg-[#050505] rounded-xl p-4 border border-[#262626] space-y-2">
+                    <p id="unlockTitle" class="text-base font-bold text-white">Título da Animação</p>
+                    <p class="text-xs text-neutral-400">Criador: <span id="unlockCreator" class="text-neutral-200 font-semibold">Estúdio</span></p>
+                    <div class="pt-2 mt-2 border-t border-[#262626] flex items-center justify-between">
+                        <span class="text-xs text-neutral-400">Valor de acesso</span>
+                        <span id="unlockPrice" class="text-xl font-black text-[#e50914]">R$ 0,00</span>
                     </div>
-                    <span id="checkoutPrice" class="text-lg font-black text-brand shrink-0">R$ 19,90</span>
                 </div>
 
-                <div class="space-y-2.5">
-                    <p class="text-xs font-semibold text-gray-300">Escolha a forma de pagamento (simulada)</p>
-                    <div class="grid grid-cols-2 gap-3">
-                        <label class="cursor-pointer">
-                            <input type="radio" name="payMethod" value="pix" checked class="peer sr-only">
-                            <div class="p-3 rounded-xl border border-gray-700 peer-checked:border-emerald-500 peer-checked:bg-emerald-500/10 flex items-center justify-center gap-2 text-sm font-bold text-white transition-all">
-                                <i data-lucide="qr-code" class="w-4 h-4 text-emerald-400"></i> Pix
-                            </div>
-                        </label>
-                        <label class="cursor-pointer">
-                            <input type="radio" name="payMethod" value="card" class="peer sr-only">
-                            <div class="p-3 rounded-xl border border-gray-700 peer-checked:border-brand peer-checked:bg-brand/10 flex items-center justify-center gap-2 text-sm font-bold text-white transition-all">
-                                <i data-lucide="credit-card" class="w-4 h-4 text-brand"></i> Cartão
-                            </div>
-                        </label>
-                    </div>
+                <div id="unlockPaymentLinkWrap" class="hidden">
+                    <a id="unlockPaymentLink" href="#" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2 text-xs font-semibold text-[#e50914] hover:text-[#ff1f2b] bg-[#e50914]/10 border border-[#e50914]/30 py-2.5 rounded-xl transition-colors">
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        Abrir link de pagamento / PIX do criador
+                    </a>
                 </div>
 
                 <div class="flex items-center justify-end gap-3 pt-1">
-                    <button type="button" onclick="closeCheckoutModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-400 hover:text-white transition-colors">Cancelar</button>
-                    <button type="button" onclick="confirmCheckout()" class="bg-brand hover:bg-brandHover text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow-lg shadow-brand/25 transition-all active:scale-95 flex items-center gap-2">
-                        <i data-lucide="check" class="w-4 h-4"></i> Confirmar Pagamento
+                    <button type="button" onclick="closeUnlockModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-neutral-400 hover:text-white transition-colors">Cancelar</button>
+                    <button type="button" onclick="confirmUnlock()" class="bg-[#e50914] hover:bg-[#ff1f2b] text-white text-sm font-black px-5 py-2.5 rounded-xl shadow-lg shadow-[#e50914]/25 flex items-center gap-2 transition-all active:scale-95">
+                        <i data-lucide="check" class="w-4 h-4"></i>
+                        Confirmar e Liberar
                     </button>
                 </div>
             </div>
-        </div>
-    </div>
-
-    <!-- MODAL EDITAR PREÇO / GRATUIDADE -->
-    <div id="editPriceModal" class="fixed inset-0 z-[55] hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
-        <div class="bg-[#151a24] w-full max-w-sm rounded-2xl border border-gray-800 shadow-2xl overflow-hidden animate-fade-in">
-            <div class="flex items-center justify-between px-5 py-4 border-b border-gray-800">
-                <h3 class="text-base font-bold text-white">Editar Monetização</h3>
-                <button onclick="closeEditPriceModal()" class="text-gray-400 hover:text-white">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-            <form onsubmit="saveEditedPrice(event)" class="p-5 space-y-4">
-                <p id="editPriceTitle" class="text-sm font-bold text-brand truncate"></p>
-                <div class="grid grid-cols-2 gap-2">
-                    <label class="cursor-pointer">
-                        <input type="radio" name="editAccess" value="free" onchange="toggleEditPriceInput()" class="peer sr-only">
-                        <div class="p-2.5 rounded-xl border border-gray-700 peer-checked:border-emerald-500 peer-checked:bg-emerald-500/10 text-center text-xs font-bold text-white">Gratuito</div>
-                    </label>
-                    <label class="cursor-pointer">
-                        <input type="radio" name="editAccess" value="paid" onchange="toggleEditPriceInput()" class="peer sr-only">
-                        <div class="p-2.5 rounded-xl border border-gray-700 peer-checked:border-brand peer-checked:bg-brand/10 text-center text-xs font-bold text-white">Pago</div>
-                    </label>
-                </div>
-                <div id="editPriceInputWrap" class="hidden">
-                    <label class="block text-xs text-gray-300 mb-1">Novo Preço (R$)</label>
-                    <input type="number" id="editPriceInput" step="0.01" min="1" class="w-full bg-[#0b0e14] text-sm font-bold text-white px-3.5 py-2.5 rounded-xl border border-gray-700 focus:border-brand focus:outline-none">
-                </div>
-                <div class="flex justify-end gap-2 pt-1">
-                    <button type="button" onclick="closeEditPriceModal()" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-gray-400 hover:text-white">Cancelar</button>
-                    <button type="submit" class="bg-brand hover:bg-brandHover text-white text-xs font-bold px-4 py-2 rounded-xl">Salvar</button>
-                </div>
-            </form>
         </div>
     </div>
 
     <!-- TOAST NOTIFICATION -->
-    <div id="toast" class="fixed bottom-6 right-6 z-[60] hidden bg-[#1d2432] text-white text-sm font-semibold px-4 py-3 rounded-xl border border-brand/50 shadow-2xl items-center gap-2.5 animate-fade-in">
-        <i data-lucide="check-circle-2" class="w-4 h-4 text-brand"></i>
+    <div id="toast" class="fixed bottom-6 right-6 z-[60] hidden bg-[#1a1a1a] text-white text-sm font-semibold px-4 py-3 rounded-xl border border-[#e50914]/60 shadow-2xl items-center gap-2.5 animate-fade-in">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-[#e50914]"></i>
         <span id="toastMsg">Ação realizada!</span>
     </div>
 
     <script>
         // ==========================================
-        // DADOS INICIAIS (100% ORIGINAIS E INDEPENDENTES)
+        // INDEXEDDB PARA ARMAZENAR VÍDEOS ENVIADOS
+        // ==========================================
+        const DB_NAME = 'AnimaHubMediaDB';
+        const STORE_NAME = 'videos';
+
+        function openMediaDB() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open(DB_NAME, 1);
+                request.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains(STORE_NAME)) {
+                        db.createObjectStore(STORE_NAME);
+                    }
+                };
+                request.onsuccess = () => resolve(request.result);
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        async function saveVideoBlob(id, file) {
+            const db = await openMediaDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(STORE_NAME, 'readwrite');
+                tx.objectStore(STORE_NAME).put(file, id);
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+
+        async function getVideoBlob(id) {
+            const db = await openMediaDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(STORE_NAME, 'readonly');
+                const req = tx.objectStore(STORE_NAME).get(id);
+                req.onsuccess = () => resolve(req.result || null);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function deleteVideoBlob(id) {
+            const db = await openMediaDB();
+            return new Promise((resolve) => {
+                const tx = db.transaction(STORE_NAME, 'readwrite');
+                tx.objectStore(STORE_NAME).delete(id);
+                tx.oncomplete = () => resolve();
+            });
+        }
+
+        // ==========================================
+        // CATÁLOGO INICIAL 100% ORIGINAL (SEM DIREITOS AUTORAIS)
         // ==========================================
         const DEFAULT_ANIMES = [
             {
-                id: 'indie-1',
-                title: 'Crônicas do Sol Vermelho',
+                id: 'aegis-ultimo-pulso',
+                title: 'Aegis: O Último Pulso',
                 type: 'serie',
                 trending: true,
                 year: 2026,
-                duration: '8 eps',
                 rating: 4.9,
-                views: '42,8 mil visualizações',
-                likes: 3420,
-                studio: 'Estúdio Solaris',
+                views: '142 mil visualizações',
+                likes: 5120,
+                studio: 'Estúdio Vértice',
                 where: 'Exclusivo no AnimaHub',
-                genres: ['Ação', 'Fantasia', 'Aventura'],
-                youtubeId: '',
-                videoUrl: '',
-                coverUrl: '',
-                price: 0,
-                gradient: 'from-red-950 via-neutral-900 to-[#0a0a0a]',
-                synopsis: 'Em um arquipélago suspenso acima de nuvens escarlates, uma jovem cartógrafa descobre um mapa vivo que aponta para o último sol apagado. Ao lado de um autômato enferrujado, ela precisa desafiar os guardiões do horizonte antes que a noite eterna consuma as ilhas.'
+                genres: ['Sci-Fi', 'Ação', 'Original'],
+                gradient: 'from-red-950 via-[#111111] to-[#050505]',
+                synopsis: 'Após o colapso da rede orbital de energia, um guardião cibernético e uma engenheira rebelde cruzam um continente em ruínas para reativar o último núcleo de pulso antes que a noite eterna se instale.'
             },
             {
-                id: 'indie-2',
-                title: 'Guardiões do Cerrado de Vidro',
+                id: 'cronicas-de-cinza',
+                title: 'Crônicas de Cinza',
                 type: 'serie',
                 trending: true,
-                year: 2025,
-                duration: '6 eps',
+                year: 2026,
                 rating: 4.8,
-                views: '31,2 mil visualizações',
-                likes: 2890,
-                studio: 'Coletivo Ipê',
+                views: '98 mil visualizações',
+                likes: 3840,
+                studio: 'Forja Carmesim',
                 where: 'Exclusivo no AnimaHub',
-                genres: ['Fantasia', 'Mistério', 'Drama'],
-                youtubeId: '',
-                videoUrl: '',
-                coverUrl: '',
-                price: 0,
-                gradient: 'from-amber-950 via-zinc-900 to-[#0a0a0a]',
-                synopsis: 'Quando cristais misteriosos começam a brotar entre as árvores tortuosas do cerrado, três adolescentes descobrem que cada pedra guarda a memória de um antigo espírito da natureza que precisa ser ouvido antes da próxima seca.'
+                genres: ['Fantasia Sombria', 'Aventura', 'Drama'],
+                gradient: 'from-neutral-900 via-red-950/90 to-[#050505]',
+                synopsis: 'Em um reino onde cada memória perdida vira poeira escura, dois irmãos peregrinos partem em busca da Torre da Memória para restaurar o passado de sua vila.'
             },
             {
-                id: 'indie-3',
-                title: 'O Último Bonde das Estrelas',
+                id: 'horizonte-carmesim',
+                title: 'Horizonte Carmesim',
                 type: 'filme',
                 trending: true,
-                year: 2026,
-                duration: '1h 18m',
+                year: 2025,
                 rating: 4.9,
-                views: '28,5 mil visualizações',
-                likes: 2150,
-                studio: 'Neblina Filmes',
-                where: 'Apoio ao Criador no AnimaHub',
-                genres: ['Sci-Fi', 'Drama', 'Poético'],
-                youtubeId: '',
-                videoUrl: '',
-                coverUrl: '',
-                price: 14.90,
-                gradient: 'from-rose-950 via-slate-950 to-[#0a0a0a]',
-                synopsis: 'Toda meia-noite, um bonde antigo atravessa os trilhos abandonados de uma cidade costeira levando passageiros que precisam se despedir de alguém importante. Um curta-metragem expandido em longa com trilha sonora original.'
+                views: '84 mil visualizações',
+                likes: 3290,
+                studio: 'Coletivo Bruma',
+                where: 'Exclusivo no AnimaHub',
+                genres: ['Drama', 'Ficção', 'Curta'],
+                gradient: 'from-red-900/80 via-black to-[#050505]',
+                synopsis: 'Durante o último eclipse do século, uma astrônoma solitária capta um sinal de rádio vindo de uma estação abandonada em Marte — e descobre uma mensagem deixada por alguém que ela conheceu.'
             },
             {
-                id: 'indie-4',
-                title: 'Protocolo Meia-Noite',
+                id: 'valkyria-zero',
+                title: 'Valkyria Zero',
                 type: 'serie',
                 trending: true,
-                year: 2025,
-                duration: '10 eps',
-                rating: 4.7,
-                views: '19,4 mil visualizações',
-                likes: 1640,
-                studio: 'PixelBruto Studio',
+                year: 2026,
+                rating: 4.8,
+                views: '76 mil visualizações',
+                likes: 2740,
+                studio: 'Estúdio Vértice',
                 where: 'Exclusivo no AnimaHub',
-                genres: ['Cyberpunk', 'Suspense', 'Ação'],
-                youtubeId: '',
-                videoUrl: '',
-                coverUrl: '',
-                price: 19.90,
-                gradient: 'from-red-900 via-black to-[#0a0a0a]',
-                synopsis: 'Em uma metrópole onde sonhos são transmitidos ao vivo como entretenimento, uma engenheira de áudio intercepta uma frequência pirata que revela o plano para apagar a memória coletiva da cidade.'
+                genres: ['Ação', 'Mecha', 'Cyberpunk'],
+                gradient: 'from-black via-red-950 to-[#050505]',
+                synopsis: 'Pilotos de armaduras experimentais defendem uma cidade subterrânea contra máquinas autônomas que aprenderam a evoluir no campo de batalha.'
             },
             {
-                id: 'indie-5',
-                title: 'Sinfonia de Ferrugem',
-                type: 'curta',
+                id: 'noctis-ecos-meia-noite',
+                title: 'Noctis: Ecos da Meia-Noite',
+                type: 'filme',
                 trending: false,
                 year: 2025,
-                duration: '14 min',
-                rating: 4.6,
-                views: '15,1 mil visualizações',
-                likes: 1120,
-                studio: 'Oficina Quadro',
+                rating: 4.7,
+                views: '53 mil visualizações',
+                likes: 1960,
+                studio: 'Coletivo Bruma',
                 where: 'Exclusivo no AnimaHub',
-                genres: ['Música', 'Sci-Fi', 'Curta'],
-                youtubeId: '',
-                videoUrl: '',
-                coverUrl: '',
-                price: 0,
-                gradient: 'from-zinc-800 via-neutral-900 to-[#0a0a0a]',
-                synopsis: 'Um robô catador de sucata monta um violoncelo com peças descartadas e descobre que suas notas são capazes de reativar as luzes de um teatro adormecido há décadas.'
+                genres: ['Mistério', 'Sobrenatural', 'Noir'],
+                gradient: 'from-neutral-950 via-red-950/70 to-[#050505]',
+                synopsis: 'Um detetive de uma cidade onde nunca amanhece investiga o desaparecimento de um relógio que controla o fluxo do tempo no bairro antigo.'
             },
             {
-                id: 'indie-6',
-                title: 'Maré de Papel',
+                id: 'solsticio-de-ferro',
+                title: 'Solstício de Ferro',
                 type: 'filme',
                 trending: false,
                 year: 2024,
-                duration: '52 min',
                 rating: 4.8,
-                views: '12,7 mil visualizações',
-                likes: 980,
-                studio: 'Traço Sul',
+                views: '44 mil visualizações',
+                likes: 1620,
+                studio: 'Forja Carmesim',
                 where: 'Exclusivo no AnimaHub',
-                genres: ['Aventura', 'Família', 'Stop-Motion'],
-                youtubeId: '',
-                videoUrl: '',
-                coverUrl: '',
-                price: 9.90,
-                gradient: 'from-stone-900 via-red-950/60 to-[#0a0a0a]',
-                synopsis: 'Dois irmãos constróem um barco de origami gigante para atravessar um oceano feito de páginas de livros antigos e recuperar a história perdida de seu avô.'
-            },
-            {
-                id: 'indie-7',
-                title: 'Eco da Caverna Azul',
-                type: 'curta',
-                trending: false,
-                year: 2026,
-                duration: '11 min',
-                rating: 4.7,
-                views: '9,3 mil visualizações',
-                likes: 740,
-                studio: 'Ateliê Vértice',
-                where: 'Exclusivo no AnimaHub',
-                genres: ['Mistério', 'Sobrenatural'],
-                youtubeId: '',
-                videoUrl: '',
-                coverUrl: '',
-                price: 0,
-                gradient: 'from-neutral-900 via-red-950/40 to-[#0a0a0a]',
-                synopsis: 'Uma espeleóloga entra em uma gruta recém-descoberta onde os ecos não repetem sua voz, mas respondem com segredos do futuro.'
-            },
-            {
-                id: 'indie-8',
-                title: 'Asas de Carvão',
-                type: 'serie',
-                trending: true,
-                year: 2026,
-                duration: '5 eps',
-                rating: 4.9,
-                views: '24,0 mil visualizações',
-                likes: 1930,
-                studio: 'Forja 2D',
-                where: 'Exclusivo no AnimaHub',
-                genres: ['Steampunk', 'Ação', 'Drama'],
-                youtubeId: '',
-                videoUrl: '',
-                coverUrl: '',
-                price: 0,
-                gradient: 'from-red-950 via-zinc-950 to-[#0a0a0a]',
-                synopsis: 'Em uma cidade movida a vapor acima das minas de carvão, pilotos clandestinos disputam corridas noturnas para entregar remédios e notícias entre os bairros isolados.'
+                genres: ['Ação', 'Fantasia', 'Original'],
+                gradient: 'from-red-950/90 via-neutral-900 to-[#050505]',
+                synopsis: 'No dia mais frio do ano, um ferreiro aposentado precisa forjar uma última lâmina para proteger a ponte que liga duas tribos rivais.'
             }
         ];
 
         const DEFAULT_COMMENTS = {
-            'indie-1': [
-                { author: 'Lucas M.', text: 'Direção de arte absurda! Mal posso esperar pelo próximo episódio.', date: 'há 2 dias', rating: 5 },
-                { author: 'Ana Beatriz', text: 'A paleta vermelha e o ritmo da história lembram grandes clássicos.', date: 'há 5 dias', rating: 5 }
+            'aegis-ultimo-pulso': [
+                { author: 'Lucas M.', text: 'O visual vermelho e preto ficou cinematográfico demais! Muito bom ver espaço para animações originais.', date: 'há 2 dias' },
+                { author: 'Camila S.', text: 'Sinopse excelente, ansiosa pelo próximo episódio!', date: 'há 5 dias' }
             ],
-            'indie-3': [
-                { author: 'Rafael S.', text: 'Valeu cada centavo apoiar esse filme independente. Trilha sonora emocionante!', date: 'há 1 semana', rating: 5 }
+            'cronicas-de-cinza': [
+                { author: 'Thiago R.', text: 'Adorei a atmosfera sombria de fantasia independente.', date: 'há 1 dia' }
             ]
         };
 
         // ==========================================
-        // ESTADO DA APLICAÇÃO E LOCALSTORAGE
+        // ESTADO DA APLICAÇÃO + LOCALSTORAGE (animahub_v2_*)
         // ==========================================
-        let animes = JSON.parse(localStorage.getItem('animahub_indie_catalog')) || DEFAULT_ANIMES;
-        let commentsDB = JSON.parse(localStorage.getItem('animahub_indie_comments')) || DEFAULT_COMMENTS;
-        let watchlist = JSON.parse(localStorage.getItem('animahub_watchlist')) || [];
-        let likedIds = JSON.parse(localStorage.getItem('animahub_likes')) || [];
-        let purchasedIds = JSON.parse(localStorage.getItem('animahub_purchased')) || [];
+        let animes = JSON.parse(localStorage.getItem('animahub_v2_catalog')) || DEFAULT_ANIMES;
+        let watchlist = JSON.parse(localStorage.getItem('animahub_v2_watchlist')) || [];
+        let likedIds = JSON.parse(localStorage.getItem('animahub_v2_likes')) || [];
+        let commentsDB = JSON.parse(localStorage.getItem('animahub_v2_comments')) || DEFAULT_COMMENTS;
+        let unlockedIds = JSON.parse(localStorage.getItem('animahub_v2_unlocked')) || [];
 
         let currentFilter = 'inicio';
         let currentSearch = '';
         let currentAnimeId = null;
+        let currentObjectUrl = null;
         let isDescExpanded = false;
-        let currentCommentRating = 5;
-        let checkoutAnimeId = null;
-        let editingAnimeId = null;
-        let toastTimeout = null;
+        let pendingUnlockId = null;
 
-        // ==========================================
-        // FUNÇÕES UTILITÁRIAS
-        // ==========================================
+        let selectedVideoFile = null;
+        let selectedCoverDataUrl = '';
+
         function saveState() {
-            localStorage.setItem('animahub_indie_catalog', JSON.stringify(animes));
-            localStorage.setItem('animahub_indie_comments', JSON.stringify(commentsDB));
-            localStorage.setItem('animahub_watchlist', JSON.stringify(watchlist));
-            localStorage.setItem('animahub_likes', JSON.stringify(likedIds));
-            localStorage.setItem('animahub_purchased', JSON.stringify(purchasedIds));
+            localStorage.setItem('animahub_v2_catalog', JSON.stringify(animes));
+            localStorage.setItem('animahub_v2_watchlist', JSON.stringify(watchlist));
+            localStorage.setItem('animahub_v2_likes', JSON.stringify(likedIds));
+            localStorage.setItem('animahub_v2_comments', JSON.stringify(commentsDB));
+            localStorage.setItem('animahub_v2_unlocked', JSON.stringify(unlockedIds));
             updateWatchlistBadge();
+        }
+
+        function formatBRL(value) {
+            return Number(value || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        function formatFileSize(bytes) {
+            if (!bytes) return '0 B';
+            const mb = bytes / (1024 * 1024);
+            if (mb >= 1) return `${mb.toFixed(1)} MB`;
+            return `${(bytes / 1024).toFixed(0)} KB`;
+        }
+
+        function isPaidLocked(anime) {
+            return anime.accessType === 'pago' && Number(anime.price) > 0 && !unlockedIds.includes(anime.id);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
         }
 
         function updateWatchlistBadge() {
             const badge = document.getElementById('watchlistBadge');
-            if (!badge) return;
             if (watchlist.length > 0) {
                 badge.textContent = watchlist.length;
                 badge.classList.remove('hidden');
@@ -893,164 +546,134 @@
             }
         }
 
-        function formatPrice(price) {
-            return Number(price || 0).toLocaleString('pt-BR', {
-                style: 'currency',
-                currency: 'BRL'
-            });
-        }
-
-        function isAnimePaid(anime) {
-            return Number(anime && anime.price) > 0;
-        }
-
-        function isAnimeUnlocked(anime) {
-            if (!isAnimePaid(anime)) return true;
-            return purchasedIds.includes(anime.id);
-        }
-
-        function isMp4Url(url) {
-            return typeof url === 'string' && /\.mp4(\?.*)?$/i.test(url.trim());
-        }
-
-        function extractYouTubeId(url) {
-            if (!url || typeof url !== 'string') return '';
-            const match = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-            return match ? match[1] : '';
-        }
-
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            const toastMsg = document.getElementById('toastMsg');
-            if (!toast || !toastMsg) return;
-            toastMsg.textContent = msg;
-            toast.classList.remove('hidden');
-            toast.classList.add('flex');
-            if (toastTimeout) clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                toast.classList.add('hidden');
-                toast.classList.remove('flex');
-            }, 3000);
-        }
-
+        // ==========================================
+        // HERO BANNER
+        // ==========================================
         function renderHero() {
             const heroSection = document.getElementById('heroSection');
-            if (!heroSection) return;
-
             if (currentFilter !== 'inicio' || currentSearch.trim() !== '') {
                 heroSection.classList.add('hidden');
                 return;
             }
-
             heroSection.classList.remove('hidden');
-            const featured = animes.find(a => a.trending) || animes[0];
+
+            const featured = animes.find(a => a.id === 'aegis-ultimo-pulso') || animes[0];
             if (!featured) return;
 
-            document.getElementById('heroType').textContent = featured.type === 'filme' ? 'Filme' : (featured.type === 'curta' ? 'Curta' : 'Série');
+            document.getElementById('heroBg').className = `absolute inset-0 bg-gradient-to-br ${featured.gradient || 'from-red-950 via-[#111111] to-[#050505]'} transition-all duration-700`;
+            document.getElementById('heroType').textContent = featured.type === 'filme' ? 'Filme' : 'Série';
             document.getElementById('heroYear').textContent = featured.year;
             document.getElementById('heroRating').textContent = Number(featured.rating).toFixed(1);
             document.getElementById('heroTitle').textContent = featured.title;
             document.getElementById('heroSynopsis').textContent = featured.synopsis;
-            document.getElementById('heroTags').innerHTML = (featured.genres || []).map(g =>
-                `<span class="text-[10px] font-semibold text-gray-200 bg-white/10 backdrop-blur-sm border border-white/10 px-2 py-0.5 rounded-md">${g}</span>`
+
+            document.getElementById('heroTags').innerHTML = featured.genres.map(g =>
+                `<span class="text-xs font-medium text-neutral-200 bg-white/10 border border-white/10 px-2.5 py-1 rounded-full">${g}</span>`
             ).join('');
 
-            const heroBg = document.getElementById('heroBg');
-            heroBg.className = `absolute inset-0 bg-gradient-to-br ${featured.gradient || 'from-red-950 via-[#111111] to-[#0a0a0a]'} transition-all duration-700`;
+            document.getElementById('heroPlayBtn').onclick = () => openDetailModal(featured.id);
 
-            const playBtn = document.getElementById('heroPlayBtn');
-            playBtn.onclick = () => openDetailModal(featured.id);
-
-            const listBtn = document.getElementById('heroListBtn');
+            const heroListBtn = document.getElementById('heroListBtn');
             const inList = watchlist.includes(featured.id);
-            listBtn.onclick = () => {
+            heroListBtn.innerHTML = inList
+                ? `<i data-lucide="check" class="w-5 h-5 text-[#e50914]"></i><span>Na Minha Lista</span>`
+                : `<i data-lucide="bookmark" class="w-5 h-5"></i><span>+ Minha Lista</span>`;
+            heroListBtn.onclick = () => {
                 toggleWatchlist(featured.id);
                 renderHero();
             };
-            listBtn.innerHTML = `<i data-lucide="${inList ? 'bookmark-check' : 'bookmark'}" class="w-4 h-4 ${inList ? 'fill-white' : ''}"></i><span>${inList ? 'Na Minha Lista' : '+ Minha Lista'}</span>`;
 
             const posterPreview = document.getElementById('heroPosterPreview');
-            if (posterPreview) {
-                const initials = featured.title.split(' ').slice(0, 2).map(w => w[0]).join('').toUpperCase();
-                posterPreview.onclick = () => openDetailModal(featured.id);
-                posterPreview.innerHTML = featured.coverUrl
-                    ? `<img src="${featured.coverUrl}" alt="${featured.title}" onerror="this.remove()" class="w-full h-full object-cover">`
-                    : `<div class="w-full h-full bg-gradient-to-br ${featured.gradient || 'from-red-950 to-black'} flex flex-col justify-between p-4 relative">
-                           <span class="text-5xl font-black text-white/10 self-end">${initials}</span>
-                           <div>
-                               <p class="text-[10px] font-bold text-brand uppercase">${featured.studio || 'Independente'}</p>
-                               <p class="text-sm font-black text-white leading-tight">${featured.title}</p>
-                           </div>
-                       </div>`;
-            }
+            posterPreview.className = `hidden md:flex w-48 lg:w-56 aspect-[2/3] rounded-2xl border border-white/15 shadow-2xl shadow-black/90 overflow-hidden shrink-0 transform rotate-2 hover:rotate-0 transition-transform duration-500 cursor-pointer relative group bg-gradient-to-br ${featured.gradient || 'from-red-950 to-[#050505]'}`;
+            posterPreview.onclick = () => openDetailModal(featured.id);
+            posterPreview.innerHTML = `
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent"></div>
+                <div class="relative z-10 p-5 flex flex-col justify-between h-full w-full">
+                    <span class="self-end bg-black/70 backdrop-blur-sm text-red-400 text-xs font-bold px-2 py-1 rounded-lg flex items-center gap-1 border border-red-500/20">
+                        <i data-lucide="star" class="w-3 h-3 fill-[#e50914] text-[#e50914]"></i> ${Number(featured.rating).toFixed(1)}
+                    </span>
+                    <div>
+                        <p class="text-[11px] uppercase tracking-wider text-[#e50914] font-bold mb-1">${featured.studio}</p>
+                        <p class="text-lg font-black text-white leading-tight">${featured.title}</p>
+                    </div>
+                </div>
+                <div class="absolute inset-0 flex items-center justify-center bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <div class="w-12 h-12 rounded-full bg-[#e50914] flex items-center justify-center shadow-lg shadow-[#e50914]/40">
+                        <i data-lucide="play" class="w-6 h-6 text-white fill-white ml-0.5"></i>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
         }
 
         // ==========================================
-        // RENDERIZAÇÃO DE CARDS COMPACTOS E CATÁLOGO
+        // RENDERIZAÇÃO DE CARDS E CATÁLOGO
         // ==========================================
         function createCardHTML(anime) {
             const inList = watchlist.includes(anime.id);
             const isFilme = anime.type === 'filme';
-            const paid = isAnimePaid(anime);
-            const unlocked = isAnimeUnlocked(anime);
             const initials = anime.title.split(' ').slice(0, 2).map(w => w[0]).join('').toUpperCase();
+            const isPaid = anime.accessType === 'pago' && Number(anime.price) > 0;
+            const isUnlocked = unlockedIds.includes(anime.id);
 
-            const priceBadgeHTML = paid
-                ? (unlocked
-                    ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/90 text-white shadow">OK</span>`
-                    : `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-brand text-white shadow flex items-center gap-0.5"><i data-lucide="lock" class="w-2.5 h-2.5"></i>${formatPrice(anime.price)}</span>`)
-                : `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-600/90 text-white shadow">GRÁTIS</span>`;
+            let accessBadge = '';
+            if (isPaid) {
+                if (isUnlocked) {
+                    accessBadge = `<span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-500/25 text-emerald-300 border border-emerald-400/40 flex items-center gap-1"><i data-lucide="check-circle-2" class="w-3 h-3"></i> Adquirido</span>`;
+                } else {
+                    accessBadge = `<span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#e50914] text-white shadow-md flex items-center gap-1"><i data-lucide="lock" class="w-3 h-3"></i> ${formatBRL(anime.price)}</span>`;
+                }
+            } else if (anime.isCommunity) {
+                accessBadge = `<span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-500/25 text-emerald-300 border border-emerald-400/40">Grátis</span>`;
+            }
 
-            const coverBgHTML = anime.coverUrl
-                ? `<img src="${anime.coverUrl}" alt="${anime.title}" onerror="this.remove()" class="absolute inset-0 w-full h-full object-cover"><div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/35 to-black/25"></div>`
-                : `<span class="absolute -right-2 -top-2 text-5xl font-black text-white/[0.06] select-none pointer-events-none">${initials}</span>`;
+            const coverBgStyle = anime.coverUrl
+                ? `background-image: linear-gradient(to top, rgba(5,5,5,0.95) 5%, rgba(5,5,5,0.25) 60%, rgba(5,5,5,0.5) 100%), url('${anime.coverUrl.replace(/'/g, "\\'")}'); background-size: cover; background-position: center;`
+                : '';
 
             return `
-                <article 
+                <article
                     onclick="openDetailModal('${anime.id}')"
-                    class="group relative bg-[#161616] rounded-xl overflow-hidden border border-[#2a2a2a] hover:border-brand/80 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-brand/15 cursor-pointer flex flex-col shrink-0 w-[148px] sm:w-[162px] lg:w-[172px]"
+                    class="group relative bg-[#111111] hover:bg-[#1a1a1a] rounded-2xl overflow-hidden border border-[#262626] hover:border-[#e50914]/80 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-[#e50914]/15 cursor-pointer flex flex-col shrink-0 w-[210px] sm:w-[230px]"
                 >
-                    <!-- Capa Compacta -->
-                    <div class="relative aspect-[3/4] w-full bg-gradient-to-br ${anime.gradient || 'from-neutral-900 to-[#0a0a0a]'} overflow-hidden p-2.5 flex flex-col justify-between">
-                        ${coverBgHTML}
-                        
-                        <div class="relative z-10 flex items-center justify-between gap-1">
-                            <span class="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded ${isFilme ? 'bg-black/65 text-gray-200 border border-white/15' : 'bg-brand/25 text-red-300 border border-brand/40'} backdrop-blur-sm">
-                                ${isFilme ? 'Filme' : (anime.type === 'curta' ? 'Curta' : 'Série')}
-                            </span>
-                            <button 
+                    <div class="relative aspect-[3/4] w-full ${anime.coverUrl ? '' : 'bg-gradient-to-br ' + (anime.gradient || 'from-red-950 to-[#050505]')} overflow-hidden p-4 flex flex-col justify-between" style="${coverBgStyle}">
+                        ${anime.coverUrl ? '' : `<span class="absolute -right-3 -top-3 text-7xl font-black text-white/[0.06] select-none pointer-events-none">${initials}</span>`}
+
+                        <div class="relative z-10 flex items-start justify-between gap-2">
+                            <div class="flex flex-col gap-1.5 items-start">
+                                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md ${isFilme ? 'bg-white/15 text-neutral-100 border border-white/20 backdrop-blur-sm' : 'bg-[#e50914]/20 text-[#e50914] border border-[#e50914]/40 backdrop-blur-sm'}">
+                                    ${isFilme ? 'Filme' : 'Série'}
+                                </span>
+                                ${accessBadge}
+                            </div>
+                            <button
                                 onclick="event.stopPropagation(); toggleWatchlist('${anime.id}');"
                                 title="${inList ? 'Remover da Lista' : 'Salvar na Lista'}"
-                                class="w-6 h-6 rounded-md bg-black/60 hover:bg-brand text-white flex items-center justify-center backdrop-blur-sm transition-colors border border-white/10"
+                                class="w-8 h-8 rounded-lg bg-black/60 hover:bg-[#e50914] text-white flex items-center justify-center backdrop-blur-sm transition-colors border border-white/10 shrink-0"
                             >
-                                <i data-lucide="${inList ? 'bookmark-check' : 'bookmark'}" class="w-3 h-3 ${inList ? 'fill-white' : ''}"></i>
+                                <i data-lucide="${inList ? 'bookmark-check' : 'bookmark'}" class="w-4 h-4 ${inList ? 'fill-white' : ''}"></i>
                             </button>
                         </div>
 
-                        <!-- Overlay Play no Hover -->
                         <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center z-10">
-                            <div class="w-9 h-9 rounded-full bg-brand text-white flex items-center justify-center shadow-lg shadow-brand/40 transform scale-75 group-hover:scale-100 transition-transform">
-                                <i data-lucide="${paid && !unlocked ? 'lock' : 'play'}" class="w-4 h-4 ${paid && !unlocked ? '' : 'fill-white ml-0.5'}"></i>
+                            <div class="w-12 h-12 rounded-full bg-[#e50914] text-white flex items-center justify-center shadow-lg shadow-[#e50914]/40 transform scale-75 group-hover:scale-100 transition-transform">
+                                <i data-lucide="${isPaid && !isUnlocked ? 'lock' : 'play'}" class="w-5 h-5 ${isPaid && !isUnlocked ? '' : 'fill-white ml-0.5'}"></i>
                             </div>
                         </div>
 
                         <div class="relative z-10 mt-auto">
-                            <div class="flex flex-wrap items-center gap-1 mb-1">
-                                <span class="inline-flex items-center gap-0.5 text-[10px] font-bold text-red-400 bg-black/70 backdrop-blur-sm px-1.5 py-0.5 rounded">
-                                    <i data-lucide="star" class="w-2.5 h-2.5 fill-red-400"></i>
-                                    ${Number(anime.rating).toFixed(1)}
-                                </span>
-                                ${priceBadgeHTML}
-                            </div>
-                            <h3 class="text-xs font-extrabold text-white leading-tight line-clamp-2 drop-shadow-md">${anime.title}</h3>
+                            <span class="inline-flex items-center gap-1 text-xs font-bold text-red-400 bg-black/70 backdrop-blur-sm px-2 py-0.5 rounded-md mb-2 border border-red-500/20">
+                                <i data-lucide="star" class="w-3 h-3 fill-[#e50914] text-[#e50914]"></i>
+                                ${Number(anime.rating).toFixed(1)}
+                            </span>
+                            <h3 class="text-base font-extrabold text-white leading-snug line-clamp-2 drop-shadow-md">${anime.title}</h3>
                         </div>
                     </div>
 
-                    <!-- Rodapé Compacto do Card -->
-                    <div class="px-2.5 py-2 flex items-center justify-between text-[10px] text-gray-400 bg-[#161616] border-t border-[#222222]">
-                        <span class="truncate pr-1.5">${anime.genres[0] || 'Animação'} • ${anime.year}</span>
-                        <span class="text-gray-300 font-semibold shrink-0 flex items-center gap-0.5">
-                            <i data-lucide="thumbs-up" class="w-2.5 h-2.5 text-brand"></i>
+                    <div class="p-3 flex items-center justify-between text-xs text-neutral-400 bg-[#111111] group-hover:bg-[#1a1a1a] transition-colors">
+                        <span class="truncate pr-2">${anime.genres[0] || 'Animação'} • ${anime.year}</span>
+                        <span class="text-neutral-300 font-semibold shrink-0 flex items-center gap-1">
+                            <i data-lucide="thumbs-up" class="w-3 h-3 text-[#e50914]"></i>
                             ${likedIds.includes(anime.id) ? anime.likes + 1 : anime.likes}
                         </span>
                     </div>
@@ -1058,26 +681,26 @@
             `;
         }
 
-        function createCarouselSection(title, icon, items) {
+        function createCarouselSection(title, items) {
             if (!items.length) return '';
             const rowId = 'row-' + Math.random().toString(36).substring(2, 8);
             return `
-                <section class="space-y-3">
+                <section class="space-y-4">
                     <div class="flex items-center justify-between">
-                        <h2 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
-                            <span class="w-1 h-5 bg-brand rounded-full"></span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-white flex items-center gap-2.5">
+                            <span class="w-1.5 h-6 bg-[#e50914] rounded-full"></span>
                             ${title}
                         </h2>
-                        <div class="hidden sm:flex items-center gap-1.5">
-                            <button onclick="scrollRow('${rowId}', -420)" class="w-7 h-7 rounded-lg bg-[#161616] hover:bg-brand text-gray-300 hover:text-white border border-[#2a2a2a] flex items-center justify-center transition-colors">
+                        <div class="hidden sm:flex items-center gap-2">
+                            <button onclick="scrollRow('${rowId}', -480)" class="w-8 h-8 rounded-lg bg-[#111111] hover:bg-[#e50914] text-neutral-300 hover:text-white border border-[#262626] flex items-center justify-center transition-colors">
                                 <i data-lucide="chevron-left" class="w-4 h-4"></i>
                             </button>
-                            <button onclick="scrollRow('${rowId}', 420)" class="w-7 h-7 rounded-lg bg-[#161616] hover:bg-brand text-gray-300 hover:text-white border border-[#2a2a2a] flex items-center justify-center transition-colors">
+                            <button onclick="scrollRow('${rowId}', 480)" class="w-8 h-8 rounded-lg bg-[#111111] hover:bg-[#e50914] text-neutral-300 hover:text-white border border-[#262626] flex items-center justify-center transition-colors">
                                 <i data-lucide="chevron-right" class="w-4 h-4"></i>
                             </button>
                         </div>
                     </div>
-                    <div id="${rowId}" class="flex gap-2.5 sm:gap-3 overflow-x-auto no-scrollbar pb-2 scroll-smooth">
+                    <div id="${rowId}" class="flex gap-4 sm:gap-5 overflow-x-auto no-scrollbar pb-3 scroll-smooth">
                         ${items.map(createCardHTML).join('')}
                     </div>
                 </section>
@@ -1091,35 +714,26 @@
 
         function renderCatalog() {
             const container = document.getElementById('catalogContainer');
-            const uploadSection = document.getElementById('uploadSection');
+            renderHero();
 
             if (currentFilter === 'upload') {
-                document.getElementById('heroSection').classList.add('hidden');
-                container.classList.add('hidden');
-                uploadSection.classList.remove('hidden');
-                updateUploadPreview();
-                renderMyUploads();
+                renderUploadPage(container);
                 lucide.createIcons();
                 return;
             }
 
-            uploadSection.classList.add('hidden');
-            container.classList.remove('hidden');
-            renderHero();
-
             const query = currentSearch.trim().toLowerCase();
 
-            // Se houver busca ativa ou filtro específico (que não seja 'inicio')
             if (query !== '' || currentFilter !== 'inicio') {
                 let filtered = animes.filter(a => {
-                    const matchesSearch = !query || 
+                    const matchesSearch = !query ||
                         a.title.toLowerCase().includes(query) ||
                         a.genres.some(g => g.toLowerCase().includes(query)) ||
                         (a.studio && a.studio.toLowerCase().includes(query));
 
                     if (!matchesSearch) return false;
                     if (currentFilter === 'serie') return a.type === 'serie';
-                    if (currentFilter === 'filme') return a.type === 'filme' || a.type === 'curta';
+                    if (currentFilter === 'filme') return a.type === 'filme';
                     if (currentFilter === 'alta') return a.trending;
                     if (currentFilter === 'lista') return watchlist.includes(a.id);
                     return true;
@@ -1127,62 +741,497 @@
 
                 const titles = {
                     'inicio': `Resultados para "${currentSearch}"`,
-                    'serie': 'Séries',
-                    'filme': 'Filmes & Curtas',
-                    'alta': 'Em Alta',
-                    'lista': 'Minha Lista'
+                    'serie': 'Séries de Animação',
+                    'filme': 'Filmes de Animação',
+                    'alta': 'Em Alta na Comunidade',
+                    'lista': 'Minha Lista Salva'
                 };
 
                 if (filtered.length === 0) {
                     container.innerHTML = `
                         <div class="text-center py-20 space-y-4">
-                            <div class="w-16 h-16 rounded-2xl bg-[#151a24] border border-gray-800 flex items-center justify-center mx-auto text-gray-500">
+                            <div class="w-16 h-16 rounded-2xl bg-[#111111] border border-[#262626] flex items-center justify-center mx-auto text-neutral-500">
                                 <i data-lucide="film" class="w-8 h-8"></i>
                             </div>
                             <h3 class="text-xl font-bold text-white">Nenhuma animação encontrada</h3>
-                            <p class="text-sm text-gray-400 max-w-md mx-auto">
-                                ${currentFilter === 'lista' 
-                                    ? 'Você ainda não salvou nenhuma animação. Clique no ícone de marcador nos cards para adicionar à sua lista!' 
-                                    : 'Tente buscar por outro nome ou divulgue esse título agora mesmo.'}
+                            <p class="text-sm text-neutral-400 max-w-md mx-auto">
+                                ${currentFilter === 'lista'
+                                    ? 'Você ainda não salvou nenhuma animação. Clique no ícone de marcador nos cards para adicionar à sua lista!'
+                                    : 'Tente buscar por outro nome ou publique esse título agora mesmo na aba Upload.'}
                             </p>
-                            <button onclick="setFilter('inicio'); document.getElementById('searchInput').value=''; currentSearch=''; renderCatalog();" class="mt-2 bg-brand hover:bg-brandHover text-white text-sm font-bold px-5 py-2.5 rounded-xl transition-colors">
+                            <button onclick="setFilter('inicio'); handleSearch('');" class="mt-2 bg-[#e50914] hover:bg-[#ff1f2b] text-white text-sm font-bold px-5 py-2.5 rounded-xl transition-colors">
                                 Voltar ao Início
                             </button>
                         </div>
                     `;
                 } else {
                     container.innerHTML = `
-                        <section class="space-y-4">
-                            <h2 class="text-xl font-extrabold text-white flex items-center gap-2">
-                                <span class="w-1 h-5 bg-brand rounded-full"></span>
+                        <section class="space-y-6">
+                            <h2 class="text-2xl font-extrabold text-white flex items-center gap-2.5">
+                                <span class="w-1.5 h-6 bg-[#e50914] rounded-full"></span>
                                 ${titles[currentFilter]}
-                                <span class="text-xs font-medium text-gray-400 ml-1">(${filtered.length})</span>
+                                <span class="text-sm font-medium text-neutral-400 ml-1">(${filtered.length})</span>
                             </h2>
-                            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2.5 sm:gap-3">
-                                ${filtered.map(a => createCardHTML(a).replace('w-[148px] sm:w-[162px] lg:w-[172px]', 'w-full')).join('')}
+                            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5">
+                                ${filtered.map(a => createCardHTML(a).replace('w-[210px] sm:w-[230px]', 'w-full')).join('')}
                             </div>
                         </section>
                     `;
                 }
             } else {
-                // Visualização Home em carrosséis (100% obras independentes)
-                const community = animes.filter(a => a.isUserUpload);
+                const community = animes.filter(a => a.isCommunity);
                 const trending = animes.filter(a => a.trending);
                 const series = animes.filter(a => a.type === 'serie');
-                const filmesECurtas = animes.filter(a => a.type === 'filme' || a.type === 'curta');
-                const gratuitos = animes.filter(a => !isAnimePaid(a));
-                const pagos = animes.filter(a => isAnimePaid(a));
+                const filmes = animes.filter(a => a.type === 'filme');
 
-                container.innerHTML = 
-                    (community.length ? createCarouselSection('Novos da Comunidade', 'sparkles', community) : '') +
-                    createCarouselSection('Em Alta', 'flame', trending) +
-                    createCarouselSection('Séries', 'tv', series) +
-                    createCarouselSection('Filmes & Curtas', 'clapperboard', filmesECurtas) +
-                    createCarouselSection('Grátis', 'unlock', gratuitos) +
-                    createCarouselSection('Premium', 'lock', pagos);
+                container.innerHTML =
+                    (community.length ? createCarouselSection('Publicações da Comunidade', community) : '') +
+                    createCarouselSection('Em Alta', trending) +
+                    createCarouselSection('Séries Recomendadas', series) +
+                    createCarouselSection('Filmes de Animação', filmes);
             }
 
             lucide.createIcons();
+        }
+
+        // ==========================================
+        // ABA DE UPLOAD DIRETO (INDEXEDDB)
+        // ==========================================
+        function renderUploadPage(container) {
+            const myUploads = animes.filter(a => a.isCommunity);
+            selectedVideoFile = null;
+            selectedCoverDataUrl = '';
+
+            container.innerHTML = `
+                <section class="space-y-10 animate-fade-in">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#262626] pb-6">
+                        <div class="space-y-2">
+                            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#e50914] bg-[#e50914]/10 border border-[#e50914]/30 px-3 py-1 rounded-full">
+                                <i data-lucide="upload-cloud" class="w-3.5 h-3.5"></i>
+                                Estúdio do Criador
+                            </div>
+                            <h1 class="text-3xl sm:text-4xl font-black text-white">Publicar Animação</h1>
+                            <p class="text-sm text-neutral-400 max-w-2xl">
+                                Envie o arquivo do seu vídeo e a imagem de capa direto do seu celular ou computador. Tudo é reproduzido no player nativo do AnimaHub e salvo localmente no seu navegador (IndexedDB).
+                            </p>
+                        </div>
+                        <button onclick="setFilter('inicio')" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-[#111111] hover:bg-[#1a1a1a] border border-[#262626] text-xs font-semibold text-neutral-300 flex items-center gap-1.5 transition-colors">
+                            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                            Voltar ao catálogo
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                        <form id="uploadForm" onsubmit="handleUploadSubmit(event)" class="lg:col-span-8 bg-[#111111] rounded-2xl border border-[#262626] p-6 sm:p-8 space-y-6 shadow-xl">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div class="sm:col-span-2">
+                                    <label class="block text-xs font-bold text-neutral-300 uppercase tracking-wider mb-2">Título da Animação *</label>
+                                    <input type="text" id="upTitle" required oninput="updateUploadPreview()" placeholder="Ex: Lendas de Aether" class="w-full bg-[#050505] text-sm text-white placeholder-neutral-500 px-4 py-3 rounded-xl border border-[#262626] focus:border-[#e50914] focus:outline-none focus:ring-1 focus:ring-[#e50914]">
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-neutral-300 uppercase tracking-wider mb-2">Criador / Estúdio *</label>
+                                    <input type="text" id="upStudio" required oninput="updateUploadPreview()" placeholder="Ex: Seu Nome ou Estúdio" class="w-full bg-[#050505] text-sm text-white placeholder-neutral-500 px-4 py-3 rounded-xl border border-[#262626] focus:border-[#e50914] focus:outline-none focus:ring-1 focus:ring-[#e50914]">
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-neutral-300 uppercase tracking-wider mb-2">Formato *</label>
+                                    <select id="upType" onchange="updateUploadPreview()" class="w-full bg-[#050505] text-sm text-white px-4 py-3 rounded-xl border border-[#262626] focus:border-[#e50914] focus:outline-none focus:ring-1 focus:ring-[#e50914]">
+                                        <option value="serie">Série</option>
+                                        <option value="filme">Filme / Curta</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-neutral-300 uppercase tracking-wider mb-2">Gênero(s) *</label>
+                                    <input type="text" id="upGenres" required oninput="updateUploadPreview()" placeholder="Ação, Fantasia, Sci-Fi" class="w-full bg-[#050505] text-sm text-white placeholder-neutral-500 px-4 py-3 rounded-xl border border-[#262626] focus:border-[#e50914] focus:outline-none focus:ring-1 focus:ring-[#e50914]">
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-neutral-300 uppercase tracking-wider mb-2">Ano de lançamento</label>
+                                    <input type="number" id="upYear" value="2026" min="1980" max="2035" oninput="updateUploadPreview()" class="w-full bg-[#050505] text-sm text-white px-4 py-3 rounded-xl border border-[#262626] focus:border-[#e50914] focus:outline-none focus:ring-1 focus:ring-[#e50914]">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-neutral-300 uppercase tracking-wider mb-2">Sinopse / Descrição *</label>
+                                <textarea id="upSynopsis" required rows="3" placeholder="Conte sobre a história, estilo de animação e o que o público pode esperar..." class="w-full bg-[#050505] text-sm text-white placeholder-neutral-500 px-4 py-3 rounded-xl border border-[#262626] focus:border-[#e50914] focus:outline-none focus:ring-1 focus:ring-[#e50914] resize-none"></textarea>
+                            </div>
+
+                            <!-- UPLOAD DIRETO DE VÍDEO E CAPA -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-xs font-bold text-neutral-300 uppercase tracking-wider mb-2">Arquivo de Vídeo *</label>
+                                    <label for="upVideoFile" class="flex flex-col items-center justify-center w-full h-36 border-2 border-dashed border-[#262626] hover:border-[#e50914] bg-[#050505] rounded-xl cursor-pointer transition-colors p-4 text-center">
+                                        <i data-lucide="film" class="w-7 h-7 text-[#e50914] mb-2"></i>
+                                        <span id="videoFileLabel" class="text-xs font-semibold text-neutral-200 truncate max-w-full">Clique para escolher o vídeo</span>
+                                        <span id="videoFileMeta" class="text-[11px] text-neutral-500 mt-1">MP4, WebM, MOV ou OGG</span>
+                                        <input id="upVideoFile" type="file" accept="video/*" required onchange="handleVideoFileSelect(this)" class="sr-only">
+                                    </label>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-neutral-300 uppercase tracking-wider mb-2">Imagem de Capa (opcional)</label>
+                                    <label for="upCoverFile" class="flex flex-col items-center justify-center w-full h-36 border-2 border-dashed border-[#262626] hover:border-[#e50914] bg-[#050505] rounded-xl cursor-pointer transition-colors p-4 text-center">
+                                        <i data-lucide="image" class="w-7 h-7 text-neutral-400 mb-2"></i>
+                                        <span id="coverFileLabel" class="text-xs font-semibold text-neutral-200 truncate max-w-full">Clique para escolher a capa</span>
+                                        <span id="coverFileMeta" class="text-[11px] text-neutral-500 mt-1">JPG, PNG ou WebP</span>
+                                        <input id="upCoverFile" type="file" accept="image/*" onchange="handleCoverFileSelect(this)" class="sr-only">
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Modelo de Acesso -->
+                            <div class="space-y-3 pt-2 border-t border-[#262626]">
+                                <label class="block text-xs font-bold text-neutral-300 uppercase tracking-wider">Modelo de Acesso *</label>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="upAccess" value="gratuito" checked onchange="togglePriceFields()" class="peer sr-only">
+                                        <div class="p-4 rounded-xl border border-[#262626] bg-[#050505] peer-checked:border-emerald-500 peer-checked:bg-emerald-500/10 transition-all flex items-start gap-3">
+                                            <div class="w-9 h-9 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                                                <i data-lucide="globe" class="w-5 h-5"></i>
+                                            </div>
+                                            <div>
+                                                <p class="text-sm font-bold text-white flex items-center gap-2">
+                                                    Gratuito
+                                                    <span class="text-[10px] font-bold bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded">Grátis</span>
+                                                </p>
+                                                <p class="text-xs text-neutral-400 mt-0.5">Qualquer pessoa pode assistir livremente.</p>
+                                            </div>
+                                        </div>
+                                    </label>
+
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="upAccess" value="pago" onchange="togglePriceFields()" class="peer sr-only">
+                                        <div class="p-4 rounded-xl border border-[#262626] bg-[#050505] peer-checked:border-[#e50914] peer-checked:bg-[#e50914]/10 transition-all flex items-start gap-3">
+                                            <div class="w-9 h-9 rounded-lg bg-[#e50914]/20 text-[#e50914] flex items-center justify-center shrink-0">
+                                                <i data-lucide="lock" class="w-5 h-5"></i>
+                                            </div>
+                                            <div>
+                                                <p class="text-sm font-bold text-white flex items-center gap-2">
+                                                    Pago
+                                                    <span class="text-[10px] font-bold bg-[#e50914]/20 text-red-300 px-1.5 py-0.5 rounded">R$</span>
+                                                </p>
+                                                <p class="text-xs text-neutral-400 mt-0.5">Defina um valor para liberar o player.</p>
+                                            </div>
+                                        </div>
+                                    </label>
+                                </div>
+
+                                <div id="priceFieldsWrap" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 animate-fade-in">
+                                    <div>
+                                        <label class="block text-xs font-bold text-red-400 uppercase tracking-wider mb-1.5">Preço em Reais (R$) *</label>
+                                        <input type="number" id="upPrice" step="0.01" min="0.50" placeholder="14.90" oninput="updateUploadPreview()" class="w-full bg-[#050505] text-sm text-white px-4 py-2.5 rounded-xl border border-[#e50914]/40 focus:border-[#e50914] focus:outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-neutral-300 uppercase tracking-wider mb-1.5">Link de Pagamento / PIX (opcional)</label>
+                                        <input type="url" id="upPaymentLink" placeholder="https://seu-link-de-pagamento.com" class="w-full bg-[#050505] text-sm text-white px-4 py-2.5 rounded-xl border border-[#262626] focus:border-[#e50914] focus:outline-none">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="pt-2 flex flex-col sm:flex-row items-center justify-end gap-3">
+                                <button type="reset" onclick="resetUploadFormUI()" class="w-full sm:w-auto px-5 py-3 rounded-xl text-sm font-semibold text-neutral-400 hover:text-white transition-colors">
+                                    Limpar Campos
+                                </button>
+                                <button type="submit" id="publishSubmitBtn" class="w-full sm:w-auto bg-[#e50914] hover:bg-[#ff1f2b] text-white text-sm font-black px-7 py-3 rounded-xl shadow-lg shadow-[#e50914]/25 flex items-center justify-center gap-2 transition-all active:scale-95">
+                                    <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+                                    Publicar Animação
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- Pré-visualização em Tempo Real -->
+                        <div class="lg:col-span-4 space-y-4 lg:sticky lg:top-24">
+                            <h3 class="text-sm font-bold text-neutral-300 uppercase tracking-wider flex items-center gap-2">
+                                <i data-lucide="eye" class="w-4 h-4 text-[#e50914]"></i>
+                                Pré-visualização do Card
+                            </h3>
+                            <div id="uploadCardPreview" class="max-w-[260px]"></div>
+                            <p class="text-xs text-neutral-500 leading-relaxed">
+                                Seu vídeo será reproduzido diretamente no player nativo do <strong class="text-neutral-300">AnimaHub</strong> e ficará salvo no IndexedDB deste navegador.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Lista: Meus Uploads -->
+                    <div class="space-y-4 pt-6 border-t border-[#262626]">
+                        <h2 class="text-2xl font-extrabold text-white flex items-center gap-2.5">
+                            <span class="w-1.5 h-6 bg-[#e50914] rounded-full"></span>
+                            Meus Uploads
+                            <span class="text-sm font-medium text-neutral-400">(${myUploads.length})</span>
+                        </h2>
+
+                        ${myUploads.length === 0 ? `
+                            <div class="bg-[#111111] border border-[#262626] rounded-2xl p-8 text-center space-y-2">
+                                <p class="text-sm font-semibold text-neutral-300">Você ainda não publicou nenhuma animação.</p>
+                                <p class="text-xs text-neutral-500">Use o formulário acima para enviar seu primeiro vídeo!</p>
+                            </div>
+                        ` : `
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                ${myUploads.map(item => `
+                                    <div class="bg-[#111111] border border-[#262626] rounded-2xl p-4 flex items-center justify-between gap-4 hover:border-[#e50914]/50 transition-colors">
+                                        <div class="flex items-center gap-3.5 min-w-0 cursor-pointer" onclick="openDetailModal('${item.id}')">
+                                            <div class="w-14 h-20 rounded-xl shrink-0 bg-gradient-to-br ${item.gradient || 'from-red-950 to-black'} border border-white/10 overflow-hidden flex items-center justify-center" style="${item.coverUrl ? `background-image:url('${item.coverUrl.replace(/'/g, "\\'")}'); background-size:cover; background-position:center;` : ''}">
+                                                ${item.coverUrl ? '' : `<i data-lucide="film" class="w-5 h-5 text-white/50"></i>`}
+                                            </div>
+                                            <div class="min-w-0 space-y-1">
+                                                <div class="flex items-center gap-1.5 flex-wrap">
+                                                    <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-white/10 text-neutral-300">${item.type === 'filme' ? 'Filme' : 'Série'}</span>
+                                                    ${item.accessType === 'pago'
+                                                        ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#e50914]/20 text-red-300 border border-[#e50914]/30">${formatBRL(item.price)}</span>`
+                                                        : `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Grátis</span>`
+                                                    }
+                                                </div>
+                                                <h4 class="text-sm font-bold text-white truncate">${item.title}</h4>
+                                                <p class="text-xs text-neutral-400 truncate">${item.studio} • ${item.year}</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center gap-2 shrink-0">
+                                            <button onclick="openDetailModal('${item.id}')" title="Assistir" class="p-2 rounded-lg bg-[#050505] hover:bg-[#e50914] text-neutral-300 hover:text-white border border-[#262626] transition-colors">
+                                                <i data-lucide="play" class="w-4 h-4"></i>
+                                            </button>
+                                            <button onclick="deleteUpload('${item.id}')" title="Excluir publicação" class="p-2 rounded-lg bg-[#050505] hover:bg-red-700 text-neutral-400 hover:text-white border border-[#262626] transition-colors">
+                                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        `}
+                    </div>
+                </section>
+            `;
+
+            updateUploadPreview();
+        }
+
+        function handleVideoFileSelect(input) {
+            const file = input.files[0];
+            if (!file) return;
+            selectedVideoFile = file;
+            const label = document.getElementById('videoFileLabel');
+            const meta = document.getElementById('videoFileMeta');
+            if (label) label.textContent = file.name;
+            if (meta) meta.textContent = `${formatFileSize(file.size)} • Pronto para publicar`;
+        }
+
+        function handleCoverFileSelect(input) {
+            const file = input.files[0];
+            if (!file) return;
+            const label = document.getElementById('coverFileLabel');
+            const meta = document.getElementById('coverFileMeta');
+            if (label) label.textContent = file.name;
+            if (meta) meta.textContent = `${formatFileSize(file.size)} • Capa carregada`;
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                selectedCoverDataUrl = e.target.result;
+                updateUploadPreview();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetUploadFormUI() {
+            selectedVideoFile = null;
+            selectedCoverDataUrl = '';
+            setTimeout(() => {
+                const vLabel = document.getElementById('videoFileLabel');
+                const vMeta = document.getElementById('videoFileMeta');
+                const cLabel = document.getElementById('coverFileLabel');
+                const cMeta = document.getElementById('coverFileMeta');
+                if (vLabel) vLabel.textContent = 'Clique para escolher o vídeo';
+                if (vMeta) vMeta.textContent = 'MP4, WebM, MOV ou OGG';
+                if (cLabel) cLabel.textContent = 'Clique para escolher a capa';
+                if (cMeta) cMeta.textContent = 'JPG, PNG ou WebP';
+                togglePriceFields();
+                updateUploadPreview();
+            }, 10);
+        }
+
+        function togglePriceFields() {
+            const selected = document.querySelector('input[name="upAccess"]:checked')?.value;
+            const wrap = document.getElementById('priceFieldsWrap');
+            const priceInput = document.getElementById('upPrice');
+            if (!wrap) return;
+            if (selected === 'pago') {
+                wrap.classList.remove('hidden');
+                if (priceInput) priceInput.required = true;
+            } else {
+                wrap.classList.add('hidden');
+                if (priceInput) priceInput.required = false;
+            }
+            updateUploadPreview();
+        }
+
+        function updateUploadPreview() {
+            const preview = document.getElementById('uploadCardPreview');
+            if (!preview) return;
+
+            const title = document.getElementById('upTitle')?.value.trim() || 'Título da Animação';
+            const studio = document.getElementById('upStudio')?.value.trim() || 'Seu Estúdio';
+            const type = document.getElementById('upType')?.value || 'serie';
+            const genresRaw = document.getElementById('upGenres')?.value.trim() || 'Aventura';
+            const year = document.getElementById('upYear')?.value || '2026';
+            const accessType = document.querySelector('input[name="upAccess"]:checked')?.value || 'gratuito';
+            const priceVal = parseFloat(document.getElementById('upPrice')?.value) || 0;
+
+            const firstGenre = genresRaw.split(',')[0].trim() || 'Animação';
+            const bgStyle = selectedCoverDataUrl
+                ? `background-image: linear-gradient(to top, rgba(5,5,5,0.95) 5%, rgba(5,5,5,0.25) 60%, rgba(5,5,5,0.5) 100%), url('${selectedCoverDataUrl}'); background-size: cover; background-position: center;`
+                : '';
+
+            preview.innerHTML = `
+                <article class="bg-[#111111] rounded-2xl overflow-hidden border border-[#262626] shadow-xl flex flex-col">
+                    <div class="relative aspect-[3/4] w-full ${selectedCoverDataUrl ? '' : 'bg-gradient-to-br from-red-950 via-[#111111] to-[#050505]'} p-4 flex flex-col justify-between" style="${bgStyle}">
+                        <div class="flex flex-col gap-1.5 items-start">
+                            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md ${type === 'filme' ? 'bg-white/15 text-neutral-100 border border-white/20' : 'bg-[#e50914]/20 text-[#e50914] border border-[#e50914]/40'}">
+                                ${type === 'filme' ? 'Filme' : 'Série'}
+                            </span>
+                            ${accessType === 'pago'
+                                ? `<span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#e50914] text-white flex items-center gap-1"><i data-lucide="lock" class="w-3 h-3"></i> ${formatBRL(priceVal)}</span>`
+                                : `<span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-500/25 text-emerald-300 border border-emerald-400/40">Grátis</span>`
+                            }
+                        </div>
+                        <div class="mt-auto">
+                            <p class="text-[11px] font-semibold text-[#e50914] mb-1 truncate">${studio}</p>
+                            <h4 class="text-base font-extrabold text-white leading-snug line-clamp-2">${title}</h4>
+                        </div>
+                    </div>
+                    <div class="p-3 flex items-center justify-between text-xs text-neutral-400">
+                        <span class="truncate">${firstGenre} • ${year}</span>
+                        <span class="text-neutral-300 font-semibold flex items-center gap-1">
+                            <i data-lucide="star" class="w-3 h-3 text-[#e50914] fill-[#e50914]"></i> 5.0
+                        </span>
+                    </div>
+                </article>
+            `;
+            lucide.createIcons();
+        }
+
+        async function handleUploadSubmit(e) {
+            e.preventDefault();
+            if (!selectedVideoFile) {
+                showToast('Selecione um arquivo de vídeo primeiro!');
+                return;
+            }
+
+            const btn = document.getElementById('publishSubmitBtn');
+            btn.disabled = true;
+            btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> Salvando vídeo...`;
+            lucide.createIcons();
+
+            const gradients = [
+                'from-red-950 via-[#111111] to-[#050505]',
+                'from-neutral-900 via-red-950 to-[#050505]',
+                'from-black via-red-950/90 to-[#050505]',
+                'from-red-900/80 via-neutral-950 to-[#050505]'
+            ];
+
+            const newId = 'upload-' + Date.now();
+            const title = document.getElementById('upTitle').value.trim();
+            const studio = document.getElementById('upStudio').value.trim() || 'Criador Independente';
+            const type = document.getElementById('upType').value;
+            const genres = document.getElementById('upGenres').value.split(',').map(g => g.trim()).filter(Boolean);
+            const year = parseInt(document.getElementById('upYear').value) || 2026;
+            const synopsis = document.getElementById('upSynopsis').value.trim();
+            const accessType = document.querySelector('input[name="upAccess"]:checked')?.value || 'gratuito';
+            const price = accessType === 'pago' ? (parseFloat(document.getElementById('upPrice').value) || 0) : 0;
+            const paymentLink = accessType === 'pago' ? document.getElementById('upPaymentLink').value.trim() : '';
+
+            try {
+                await saveVideoBlob(newId, selectedVideoFile);
+
+                const newAnime = {
+                    id: newId,
+                    title,
+                    type,
+                    trending: false,
+                    isCommunity: true,
+                    hasLocalVideo: true,
+                    year,
+                    rating: 5.0,
+                    views: '1 visualização',
+                    likes: 1,
+                    studio,
+                    where: 'Exclusivo no AnimaHub',
+                    genres: genres.length ? genres : ['Animação'],
+                    coverUrl: selectedCoverDataUrl || '',
+                    accessType,
+                    price,
+                    paymentLink,
+                    gradient: gradients[Math.floor(Math.random() * gradients.length)],
+                    synopsis
+                };
+
+                animes.unshift(newAnime);
+                saveState();
+                showToast(`"${title}" foi publicado com sucesso!`);
+                renderCatalog();
+            } catch (err) {
+                console.error(err);
+                showToast('Erro ao salvar o vídeo no navegador.');
+                btn.disabled = false;
+                btn.innerHTML = `<i data-lucide="upload-cloud" class="w-4 h-4"></i> Publicar Animação`;
+                lucide.createIcons();
+            }
+        }
+
+        async function deleteUpload(id) {
+            await deleteVideoBlob(id);
+            animes = animes.filter(a => a.id !== id);
+            watchlist = watchlist.filter(w => w !== id);
+            unlockedIds = unlockedIds.filter(u => u !== id);
+            saveState();
+            showToast('Publicação removida.');
+            renderCatalog();
+        }
+
+        // ==========================================
+        // DESBLOQUEIO SIMULADO DE OBRAS PAGAS
+        // ==========================================
+        function openUnlockModal(id) {
+            const anime = animes.find(a => a.id === id);
+            if (!anime) return;
+            pendingUnlockId = id;
+
+            document.getElementById('unlockTitle').textContent = anime.title;
+            document.getElementById('unlockCreator').textContent = anime.studio || 'Criador Independente';
+            document.getElementById('unlockPrice').textContent = formatBRL(anime.price);
+
+            const payWrap = document.getElementById('unlockPaymentLinkWrap');
+            const payLink = document.getElementById('unlockPaymentLink');
+            if (anime.paymentLink) {
+                payLink.href = anime.paymentLink;
+                payWrap.classList.remove('hidden');
+            } else {
+                payWrap.classList.add('hidden');
+            }
+
+            const modal = document.getElementById('unlockModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeUnlockModal() {
+            const modal = document.getElementById('unlockModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            pendingUnlockId = null;
+        }
+
+        function confirmUnlock() {
+            if (!pendingUnlockId) return;
+            if (!unlockedIds.includes(pendingUnlockId)) {
+                unlockedIds.push(pendingUnlockId);
+                saveState();
+            }
+            const idToReopen = pendingUnlockId;
+            closeUnlockModal();
+            showToast('Acesso desbloqueado! Bom divertimento.');
+            renderCatalog();
+            openDetailModal(idToReopen);
         }
 
         // ==========================================
@@ -1190,32 +1239,26 @@
         // ==========================================
         function setFilter(filter) {
             currentFilter = filter;
-
-            // Atualizar botões desktop
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 if (btn.dataset.filter === filter) {
                     btn.className = 'nav-btn px-3 py-2 rounded-lg text-sm font-semibold text-white bg-white/10 transition-colors flex items-center gap-1.5';
                 } else {
-                    btn.className = 'nav-btn px-3 py-2 rounded-lg text-sm font-medium text-gray-400 hover:text-white hover:bg-white/5 transition-colors flex items-center gap-1.5';
+                    btn.className = 'nav-btn px-3 py-2 rounded-lg text-sm font-medium text-neutral-400 hover:text-white hover:bg-white/5 transition-colors flex items-center gap-1.5';
                 }
             });
-
-            // Atualizar botões mobile
             document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
                 if (btn.dataset.filter === filter) {
-                    btn.className = 'nav-btn-mobile shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-brand';
+                    btn.className = 'nav-btn-mobile shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-[#e50914]';
                 } else {
-                    btn.className = 'nav-btn-mobile shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium text-gray-400 bg-[#151a24]';
+                    btn.className = 'nav-btn-mobile shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium text-neutral-400 bg-[#111111] border border-[#262626]';
                 }
             });
-
             renderCatalog();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function handleSearch(value) {
             currentSearch = value;
-            // Sincronizar inputs desktop e mobile
             const desk = document.getElementById('searchInput');
             const mob = document.getElementById('searchInputMobile');
             if (desk && desk.value !== value) desk.value = value;
@@ -1271,97 +1314,82 @@
         }
 
         // ==========================================
-        // MODAL ESTILO YOUTUBE
+        // MODAL DE DETALHES / PLAYER
         // ==========================================
-        function openDetailModal(id) {
+        async function openDetailModal(id) {
             const anime = animes.find(a => a.id === id);
             if (!anime) return;
 
             currentAnimeId = id;
             isDescExpanded = false;
 
-            const playerContainer = document.getElementById('playerContainer');
-            const paid = isAnimePaid(anime);
-            const unlocked = isAnimeUnlocked(anime);
-
-            if (paid && !unlocked) {
-                playerContainer.innerHTML = `
-                    <div class="relative w-full h-full bg-gradient-to-br ${anime.gradient || 'from-orange-950 to-black'} flex flex-col items-center justify-center p-6 text-center overflow-hidden">
-                        ${anime.coverUrl ? `<img src="${anime.coverUrl}" class="absolute inset-0 w-full h-full object-cover opacity-25 blur-sm" alt="">` : ''}
-                        <div class="relative z-10 flex flex-col items-center space-y-3 max-w-md bg-black/60 backdrop-blur-md p-6 sm:p-8 rounded-2xl border border-brand/40 shadow-2xl">
-                            <div class="w-14 h-14 rounded-2xl bg-brand/20 border border-brand/50 flex items-center justify-center">
-                                <i data-lucide="lock" class="w-7 h-7 text-brand"></i>
-                            </div>
-                            <h3 class="text-xl font-black text-white">Conteúdo Pago</h3>
-                            <p class="text-xs sm:text-sm text-gray-300">Apoie o criador <strong class="text-white">${anime.studio || 'Independente'}</strong> para desbloquear esta animação imediatamente.</p>
-                            <button onclick="openCheckoutModal('${anime.id}')" class="mt-2 bg-brand hover:bg-brandHover text-white font-bold text-sm px-6 py-3 rounded-xl shadow-lg shadow-brand/30 flex items-center gap-2 transition-all active:scale-95">
-                                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
-                                Comprar Acesso (${formatPrice(anime.price)})
-                            </button>
-                        </div>
-                    </div>
-                `;
-            } else if (anime.videoUrl && isMp4Url(anime.videoUrl)) {
-                playerContainer.innerHTML = `
-                    <video class="w-full h-full bg-black" controls autoplay>
-                        <source src="${anime.videoUrl}" type="video/mp4">
-                        Seu navegador não suporta vídeo HTML5.
-                    </video>
-                `;
-            } else if (anime.youtubeId) {
-                playerContainer.innerHTML = `
-                    <iframe 
-                        class="w-full h-full"
-                        src="https://www.youtube.com/embed/${anime.youtubeId}?rel=0&modestbranding=1" 
-                        title="Trailer de ${anime.title}" 
-                        frameborder="0" 
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                        allowfullscreen
-                    ></iframe>
-                `;
-            } else {
-                playerContainer.innerHTML = `
-                    <div class="w-full h-full bg-gradient-to-br ${anime.gradient || 'from-orange-950 to-black'} flex flex-col items-center justify-center p-6 text-center">
-                        <div class="w-16 h-16 rounded-full bg-brand/20 border border-brand/50 flex items-center justify-center mb-3">
-                            <i data-lucide="play" class="w-8 h-8 text-brand fill-brand"></i>
-                        </div>
-                        <p class="text-white font-bold text-lg">${anime.title}</p>
-                        <p class="text-brand text-xs font-semibold mt-1">Prévia Autoral • ${anime.studio || 'Criador Independente'}</p>
-                        <p class="text-gray-400 text-xs mt-1 max-w-sm">Obra original de demonstração sem vínculo com estúdios comerciais. Adicione um link de vídeo ou .mp4 no Upload para reproduzir.</p>
-                    </div>
-                `;
+            if (currentObjectUrl) {
+                URL.revokeObjectURL(currentObjectUrl);
+                currentObjectUrl = null;
             }
 
-            const priceBadge = document.getElementById('modalPriceBadge');
-            if (paid) {
-                if (unlocked) {
-                    priceBadge.textContent = 'DESBLOQUEADO';
-                    priceBadge.className = 'text-[11px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-md';
+            const playerContainer = document.getElementById('playerContainer');
+            if (isPaidLocked(anime)) {
+                const bgStyle = anime.coverUrl
+                    ? `background-image: linear-gradient(to top, rgba(5,5,5,0.96), rgba(5,5,5,0.75)), url('${anime.coverUrl.replace(/'/g, "\\'")}'); background-size: cover; background-position: center;`
+                    : '';
+                playerContainer.innerHTML = `
+                    <div class="w-full h-full ${anime.coverUrl ? '' : 'bg-gradient-to-br ' + (anime.gradient || 'from-red-950 via-[#050505] to-black')} flex flex-col items-center justify-center p-6 text-center relative" style="${bgStyle}">
+                        <div class="w-16 h-16 rounded-2xl bg-[#e50914]/20 border border-[#e50914]/50 flex items-center justify-center mb-4 text-[#e50914] shadow-lg shadow-[#e50914]/20">
+                            <i data-lucide="lock" class="w-8 h-8"></i>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-red-300 bg-[#e50914]/15 border border-[#e50914]/30 px-3 py-1 rounded-full mb-2">
+                            Conteúdo Exclusivo Pago
+                        </span>
+                        <h3 class="text-xl sm:text-2xl font-black text-white max-w-md">${anime.title}</h3>
+                        <p class="text-sm text-neutral-300 mt-1 mb-5">Por <span class="font-semibold text-white">${anime.studio || 'Criador Independente'}</span></p>
+                        <button onclick="openUnlockModal('${anime.id}')" class="bg-[#e50914] hover:bg-[#ff1f2b] text-white font-black text-sm px-6 py-3 rounded-xl shadow-xl shadow-[#e50914]/25 flex items-center gap-2 transition-all hover:scale-105 active:scale-95">
+                            <i data-lucide="unlock" class="w-4 h-4"></i>
+                            Desbloquear Acesso (${formatBRL(anime.price)})
+                        </button>
+                    </div>
+                `;
+            } else if (anime.hasLocalVideo) {
+                playerContainer.innerHTML = `<div class="w-full h-full flex items-center justify-center text-neutral-400 text-sm">Carregando vídeo...</div>`;
+                const blob = await getVideoBlob(anime.id);
+                if (blob) {
+                    currentObjectUrl = URL.createObjectURL(blob);
+                    playerContainer.innerHTML = `
+                        <video class="w-full h-full bg-black" controls playsinline autoplay>
+                            <source src="${currentObjectUrl}" type="${blob.type || 'video/mp4'}">
+                            Seu navegador não suporta reprodução de vídeo.
+                        </video>
+                    `;
                 } else {
-                    priceBadge.textContent = formatPrice(anime.price);
-                    priceBadge.className = 'text-[11px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded-md';
+                    playerContainer.innerHTML = `
+                        <div class="w-full h-full flex flex-col items-center justify-center text-neutral-400 p-6 text-center">
+                            <i data-lucide="alert-circle" class="w-8 h-8 text-[#e50914] mb-2"></i>
+                            <p class="text-sm font-semibold text-white">Arquivo de vídeo não encontrado neste navegador.</p>
+                            <p class="text-xs mt-1">Os vídeos enviados diretamente ficam salvos localmente no dispositivo onde foram enviados.</p>
+                        </div>
+                    `;
                 }
             } else {
-                priceBadge.textContent = 'GRÁTIS';
-                priceBadge.className = 'text-[11px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-md';
+                playerContainer.innerHTML = `
+                    <div class="w-full h-full bg-gradient-to-br ${anime.gradient || 'from-red-950 to-black'} flex flex-col items-center justify-center p-6 text-center">
+                        <div class="w-16 h-16 rounded-full bg-[#e50914]/20 border border-[#e50914]/50 flex items-center justify-center mb-3">
+                            <i data-lucide="film" class="w-8 h-8 text-[#e50914]"></i>
+                        </div>
+                        <p class="text-white font-bold text-lg">${anime.title}</p>
+                        <p class="text-neutral-400 text-xs mt-1 max-w-sm">Obra original de demonstração (sem direitos autorais). Você pode publicar seus próprios vídeos diretamente na aba Upload.</p>
+                    </div>
+                `;
             }
 
             document.getElementById('modalTypeBadge').textContent = anime.type === 'filme' ? 'Filme' : 'Série';
-            document.getElementById('modalRatingBadge').innerHTML = `<i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i> ${Number(anime.rating).toFixed(1)}`;
+            document.getElementById('modalRatingBadge').innerHTML = `<i data-lucide="star" class="w-3.5 h-3.5 fill-[#e50914] text-[#e50914]"></i> ${Number(anime.rating).toFixed(1)}`;
             document.getElementById('modalYearText').textContent = anime.year;
-            const durEl = document.getElementById('modalDurationText');
-            if (anime.duration) {
-                durEl.textContent = '• ' + anime.duration;
-                durEl.classList.remove('hidden');
-            } else {
-                durEl.classList.add('hidden');
-            }
             document.getElementById('modalTitle').textContent = anime.title;
             document.getElementById('modalViews').textContent = `${anime.views || '12,4 mil visualizações'} • Divulgado pela comunidade`;
             document.getElementById('modalStudio').textContent = anime.studio || 'Independente';
-            document.getElementById('modalWhere').textContent = anime.where || 'Consulte disponibilidade';
+            document.getElementById('modalWhere').textContent = anime.where || 'Exclusivo no AnimaHub';
             document.getElementById('modalTags').innerHTML = anime.genres.map(g =>
-                `<span class="text-[11px] font-medium text-gray-300 bg-black/40 border border-gray-700/80 px-2 py-0.5 rounded-md">#${g}</span>`
+                `<span class="text-[11px] font-medium text-neutral-300 bg-[#111111] border border-[#262626] px-2 py-0.5 rounded-md">#${g}</span>`
             ).join('');
 
             const synopsisEl = document.getElementById('modalSynopsis');
@@ -1387,15 +1415,15 @@
             const likeBtn = document.getElementById('modalLikeBtn');
             const likeCount = isLiked ? anime.likes + 1 : anime.likes;
             likeBtn.className = isLiked
-                ? 'flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand text-white border border-brand text-sm font-semibold transition-all active:scale-95'
-                : 'flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1a2130] hover:bg-[#232c40] border border-gray-700/80 text-sm font-semibold text-gray-200 transition-all active:scale-95';
+                ? 'flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#e50914] text-white border border-[#e50914] text-sm font-semibold transition-all active:scale-95'
+                : 'flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1a1a1a] hover:bg-[#262626] border border-[#262626] text-sm font-semibold text-neutral-200 transition-all active:scale-95';
             document.getElementById('modalLikeCount').textContent = likeCount.toLocaleString('pt-BR');
 
             const inList = watchlist.includes(currentAnimeId);
             const listBtn = document.getElementById('modalWatchlistBtn');
             listBtn.className = inList
-                ? 'flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/15 text-brand border border-brand/50 text-sm font-semibold transition-all active:scale-95'
-                : 'flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1a2130] hover:bg-[#232c40] border border-gray-700/80 text-sm font-semibold text-gray-200 transition-all active:scale-95';
+                ? 'flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 text-[#e50914] border border-[#e50914]/50 text-sm font-semibold transition-all active:scale-95'
+                : 'flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1a1a1a] hover:bg-[#262626] border border-[#262626] text-sm font-semibold text-neutral-200 transition-all active:scale-95';
             document.getElementById('modalWatchlistText').textContent = inList ? 'Na Minha Lista' : 'Salvar na Lista';
         }
 
@@ -1416,51 +1444,41 @@
             const modal = document.getElementById('detailModal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
-            document.getElementById('playerContainer').innerHTML = ''; // Para o vídeo ao fechar
+            document.getElementById('playerContainer').innerHTML = '';
+            if (currentObjectUrl) {
+                URL.revokeObjectURL(currentObjectUrl);
+                currentObjectUrl = null;
+            }
             document.body.style.overflow = '';
             currentAnimeId = null;
         }
 
         // ==========================================
-        // COMENTÁRIOS COM AVALIAÇÃO EM ESTRELAS
+        // COMENTÁRIOS
         // ==========================================
-        function setCommentRating(stars) {
-            currentCommentRating = stars;
-            document.querySelectorAll('#starRatingInput .star-btn').forEach(btn => {
-                const val = Number(btn.dataset.star);
-                btn.className = val <= stars
-                    ? 'star-btn text-amber-400 text-lg hover:scale-110 transition-transform'
-                    : 'star-btn text-gray-600 text-lg hover:scale-110 transition-transform';
-            });
-        }
-
         function renderComments() {
             const list = commentsDB[currentAnimeId] || [];
             document.getElementById('commentsCount').textContent = `(${list.length})`;
             const container = document.getElementById('commentsList');
 
             if (list.length === 0) {
-                container.innerHTML = `<p class="text-sm text-gray-500 py-4 text-center">Seja o primeiro a avaliar essa animação independente!</p>`;
+                container.innerHTML = `<p class="text-sm text-neutral-500 py-4 text-center">Seja o primeiro a comentar sobre essa animação!</p>`;
                 return;
             }
 
             container.innerHTML = list.map(c => {
                 const avatarLetter = (c.author || 'A').charAt(0).toUpperCase();
-                const stars = '★'.repeat(c.rating || 5) + '☆'.repeat(5 - (c.rating || 5));
                 return `
-                    <div class="flex gap-3 items-start bg-[#151a24]/60 p-3.5 rounded-xl border border-gray-800/50">
-                        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-brand to-orange-700 text-white font-bold text-sm flex items-center justify-center shrink-0">
+                    <div class="flex gap-3 items-start bg-[#050505] p-3.5 rounded-xl border border-[#262626]">
+                        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-[#e50914] to-red-900 text-white font-bold text-sm flex items-center justify-center shrink-0">
                             ${avatarLetter}
                         </div>
                         <div class="space-y-1 flex-1">
-                            <div class="flex items-center justify-between gap-2 flex-wrap">
-                                <div class="flex items-center gap-2">
-                                    <span class="text-sm font-bold text-white">${c.author}</span>
-                                    <span class="text-[11px] text-gray-500">${c.date}</span>
-                                </div>
-                                <span class="text-xs text-amber-400 tracking-wider">${stars}</span>
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm font-bold text-white">${c.author}</span>
+                                <span class="text-[11px] text-neutral-500">${c.date}</span>
                             </div>
-                            <p class="text-sm text-gray-300 leading-relaxed">${c.text}</p>
+                            <p class="text-sm text-neutral-300 leading-relaxed">${c.text}</p>
                         </div>
                     </div>
                 `;
@@ -1475,10 +1493,9 @@
             const textInput = document.getElementById('commentText');
 
             const newComment = {
-                author: authorInput.value.trim() || 'Apoiador AnimaHub',
+                author: authorInput.value.trim() || 'Visitante AnimaHub',
                 text: textInput.value.trim(),
-                date: 'agora mesmo',
-                rating: currentCommentRating
+                date: 'agora mesmo'
             };
 
             if (!commentsDB[currentAnimeId]) commentsDB[currentAnimeId] = [];
@@ -1486,309 +1503,24 @@
 
             saveState();
             textInput.value = '';
-            setCommentRating(5);
             renderComments();
-            showToast('Avaliação e comentário publicados!');
+            showToast('Comentário publicado!');
         }
 
-        // ==========================================
-        // MODAL "+ DIVULGAR ANIMAÇÃO"
-        // ==========================================
-        function openPublishModal() {
-            const modal = document.getElementById('publishModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closePublishModal() {
-            const modal = document.getElementById('publishModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            document.body.style.overflow = '';
-        }
-
-        function handlePublishSubmit(e) {
-            e.preventDefault();
-            const gradients = [
-                'from-orange-950 via-amber-950 to-[#0b0e14]',
-                'from-indigo-950 via-blue-950 to-[#0b0e14]',
-                'from-emerald-950 via-slate-950 to-[#0b0e14]',
-                'from-rose-950 via-purple-950 to-[#0b0e14]'
-            ];
-
-            const title = document.getElementById('pubTitle').value.trim();
-            const type = document.getElementById('pubType').value;
-            const year = parseInt(document.getElementById('pubYear').value) || 2025;
-            const genres = document.getElementById('pubGenres').value.split(',').map(g => g.trim()).filter(Boolean);
-            const studio = document.getElementById('pubStudio').value.trim() || 'Independente';
-            const trailerUrl = document.getElementById('pubTrailer').value.trim();
-            const where = document.getElementById('pubWhere').value.trim() || 'Comunidade';
-            const synopsis = document.getElementById('pubSynopsis').value.trim();
-
-            const newAnime = {
-                id: 'custom-' + Date.now(),
-                title,
-                type,
-                trending: true,
-                year,
-                rating: 5.0,
-                views: '1 visualização',
-                likes: 1,
-                studio,
-                where,
-                genres: genres.length ? genres : ['Animação'],
-                youtubeId: extractYouTubeId(trailerUrl),
-                gradient: gradients[Math.floor(Math.random() * gradients.length)],
-                synopsis
-            };
-
-            animes.unshift(newAnime);
-            saveState();
-            e.target.reset();
-            closePublishModal();
-            setFilter('inicio');
-            showToast(`"${title}" foi adicionado ao catálogo!`);
-        }
-
-        // Fechar modais com tecla ESC
         window.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
+                closeUnlockModal();
                 closeDetailModal();
-                closePublishModal();
             }
         });
 
-        // Fechar modal clicando fora da caixa
         document.getElementById('detailModal').addEventListener('click', (e) => {
             if (e.target.id === 'detailModal') closeDetailModal();
         });
-        document.getElementById('publishModal').addEventListener('click', (e) => {
-            if (e.target.id === 'publishModal') closePublishModal();
-        });
-        document.getElementById('checkoutModal').addEventListener('click', (e) => {
-            if (e.target.id === 'checkoutModal') closeCheckoutModal();
-        });
-        document.getElementById('editPriceModal').addEventListener('click', (e) => {
-            if (e.target.id === 'editPriceModal') closeEditPriceModal();
+        document.getElementById('unlockModal').addEventListener('click', (e) => {
+            if (e.target.id === 'unlockModal') closeUnlockModal();
         });
 
-        // ==========================================
-        // ABA UPLOAD, CHECKOUT E MEUS ENVIOS
-        // ==========================================
-        function togglePriceField() {
-            const access = document.querySelector('input[name="upAccess"]:checked').value;
-            const container = document.getElementById('upPriceContainer');
-            if (access === 'paid') {
-                container.classList.remove('hidden');
-            } else {
-                container.classList.add('hidden');
-            }
-            updateUploadPreview();
-        }
-
-        function updateUploadPreview() {
-            const preview = document.getElementById('uploadPreviewCard');
-            if (!preview) return;
-            const title = document.getElementById('upTitle').value.trim() || 'Sua Animação';
-            const studio = document.getElementById('upStudio').value.trim() || 'Criador Independente';
-            const type = document.getElementById('upType').value;
-            const year = document.getElementById('upYear').value || '2026';
-            const cover = document.getElementById('upCover').value.trim();
-            const access = document.querySelector('input[name="upAccess"]:checked')?.value || 'free';
-            const price = parseFloat(document.getElementById('upPrice').value) || 0;
-
-            const badge = access === 'paid'
-                ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-500 text-black flex items-center gap-1"><i data-lucide="lock" class="w-2.5 h-2.5"></i>${formatPrice(price)}</span>`
-                : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-500 text-white">GRÁTIS</span>`;
-
-            const coverHTML = cover
-                ? `<img src="${cover}" onerror="this.remove()" class="absolute inset-0 w-full h-full object-cover"><div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/30 to-black/20"></div>`
-                : '';
-
-            preview.innerHTML = `
-                <div class="relative aspect-[3/4] w-full bg-gradient-to-br from-orange-950 via-[#1d2432] to-[#0b0e14] p-4 flex flex-col justify-between overflow-hidden">
-                    ${coverHTML}
-                    <div class="relative z-10 flex items-center justify-between">
-                        <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-brand/20 text-brand border border-brand/30 backdrop-blur-sm">${type === 'filme' ? 'Filme' : 'Série'}</span>
-                        ${badge}
-                    </div>
-                    <div class="relative z-10 mt-auto">
-                        <p class="text-[11px] font-bold text-brand">${studio}</p>
-                        <h4 class="text-lg font-black text-white leading-tight line-clamp-2">${title}</h4>
-                    </div>
-                </div>
-                <div class="p-3 text-xs text-gray-400 flex justify-between">
-                    <span>Preview • ${year}</span>
-                    <span class="text-amber-400 font-bold">★ 5.0</span>
-                </div>
-            `;
-            lucide.createIcons();
-        }
-
-        function handleUploadSubmit(e) {
-            e.preventDefault();
-            const title = document.getElementById('upTitle').value.trim();
-            const studio = document.getElementById('upStudio').value.trim() || 'Criador Independente';
-            const type = document.getElementById('upType').value;
-            const year = parseInt(document.getElementById('upYear').value) || 2026;
-            const duration = document.getElementById('upDuration').value.trim();
-            const genres = document.getElementById('upGenres').value.split(',').map(g => g.trim()).filter(Boolean);
-            const synopsis = document.getElementById('upSynopsis').value.trim();
-            const coverUrl = document.getElementById('upCover').value.trim();
-            const videoUrl = document.getElementById('upVideoUrl').value.trim();
-            const access = document.querySelector('input[name="upAccess"]:checked').value;
-            const price = access === 'paid' ? Math.max(1, parseFloat(document.getElementById('upPrice').value) || 9.90) : 0;
-            const paymentLink = access === 'paid' ? document.getElementById('upPaymentLink').value.trim() : '';
-
-            const newWork = {
-                id: 'upload-' + Date.now(),
-                isUserUpload: true,
-                title,
-                type,
-                trending: true,
-                year,
-                duration,
-                rating: 5.0,
-                views: '1 visualização',
-                likes: 1,
-                studio,
-                where: 'Exclusivo no AnimaHub',
-                genres: genres.length ? genres : ['Independente'],
-                coverUrl,
-                videoUrl,
-                youtubeId: extractYouTubeId(videoUrl),
-                price,
-                paymentLink,
-                gradient: 'from-orange-950 via-zinc-900 to-[#0b0e14]',
-                synopsis
-            };
-
-            animes.unshift(newWork);
-            saveState();
-            e.target.reset();
-            togglePriceField();
-            renderMyUploads();
-            showToast(`"${title}" foi publicado com sucesso!`);
-        }
-
-        function renderMyUploads() {
-            const list = animes.filter(a => a.isUserUpload);
-            document.getElementById('myUploadsCount').textContent = `(${list.length})`;
-            const container = document.getElementById('myUploadsList');
-
-            if (list.length === 0) {
-                container.innerHTML = `
-                    <div class="col-span-full bg-[#151a24] border border-dashed border-gray-800 rounded-2xl p-8 text-center">
-                        <p class="text-sm text-gray-400">Você ainda não enviou nenhuma obra. Use o formulário acima para publicar sua primeira animação!</p>
-                    </div>
-                `;
-                return;
-            }
-
-            container.innerHTML = list.map(item => `
-                <div class="bg-[#151a24] rounded-2xl p-4 border border-gray-800 flex flex-col justify-between gap-4">
-                    <div class="flex items-start justify-between gap-3">
-                        <div class="min-w-0">
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400">${item.type === 'filme' ? 'Filme' : 'Série'} • ${item.year}</span>
-                            <h4 class="text-base font-extrabold text-white truncate">${item.title}</h4>
-                            <p class="text-xs text-gray-400 truncate">${item.studio}</p>
-                        </div>
-                        <span class="shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-lg ${isAnimePaid(item) ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30' : 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'}">
-                            ${isAnimePaid(item) ? formatPrice(item.price) : 'GRÁTIS'}
-                        </span>
-                    </div>
-                    <div class="flex items-center gap-2 pt-2 border-t border-gray-800/80">
-                        <button onclick="openDetailModal('${item.id}')" class="flex-1 bg-white/5 hover:bg-white/10 text-white text-xs font-semibold py-2 rounded-lg transition-colors">Ver Obra</button>
-                        <button onclick="openEditPriceModal('${item.id}')" class="flex-1 bg-brand/15 hover:bg-brand/25 text-brand text-xs font-semibold py-2 rounded-lg transition-colors">Editar Preço</button>
-                        <button onclick="deleteUpload('${item.id}')" title="Excluir obra" class="p-2 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 transition-colors">
-                            <i data-lucide="trash-2" class="w-4 h-4"></i>
-                        </button>
-                    </div>
-                </div>
-            `).join('');
-            lucide.createIcons();
-        }
-
-        function deleteUpload(id) {
-            animes = animes.filter(a => a.id !== id);
-            watchlist = watchlist.filter(w => w !== id);
-            saveState();
-            renderMyUploads();
-            showToast('Obra removida de Meus Envios.');
-        }
-
-        function openEditPriceModal(id) {
-            const anime = animes.find(a => a.id === id);
-            if (!anime) return;
-            editingAnimeId = id;
-            document.getElementById('editPriceTitle').textContent = anime.title;
-            const paid = isAnimePaid(anime);
-            document.querySelector(`input[name="editAccess"][value="${paid ? 'paid' : 'free'}"]`).checked = true;
-            document.getElementById('editPriceInput').value = paid ? Number(anime.price).toFixed(2) : '19.90';
-            toggleEditPriceInput();
-            const modal = document.getElementById('editPriceModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function toggleEditPriceInput() {
-            const access = document.querySelector('input[name="editAccess"]:checked').value;
-            document.getElementById('editPriceInputWrap').classList.toggle('hidden', access !== 'paid');
-        }
-
-        function closeEditPriceModal() {
-            const modal = document.getElementById('editPriceModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            editingAnimeId = null;
-        }
-
-        function saveEditedPrice(e) {
-            e.preventDefault();
-            const anime = animes.find(a => a.id === editingAnimeId);
-            if (!anime) return;
-            const access = document.querySelector('input[name="editAccess"]:checked').value;
-            anime.price = access === 'paid' ? Math.max(1, parseFloat(document.getElementById('editPriceInput').value) || 9.90) : 0;
-            saveState();
-            closeEditPriceModal();
-            renderMyUploads();
-            showToast('Monetização atualizada!');
-        }
-
-        function openCheckoutModal(id) {
-            const anime = animes.find(a => a.id === id);
-            if (!anime) return;
-            checkoutAnimeId = id;
-            document.getElementById('checkoutTitle').textContent = anime.title;
-            document.getElementById('checkoutPrice').textContent = formatPrice(anime.price);
-            const modal = document.getElementById('checkoutModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            lucide.createIcons();
-        }
-
-        function closeCheckoutModal() {
-            const modal = document.getElementById('checkoutModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            checkoutAnimeId = null;
-        }
-
-        function confirmCheckout() {
-            if (!checkoutAnimeId) return;
-            if (!purchasedIds.includes(checkoutAnimeId)) {
-                purchasedIds.push(checkoutAnimeId);
-            }
-            saveState();
-            const unlockedId = checkoutAnimeId;
-            closeCheckoutModal();
-            renderCatalog();
-            openDetailModal(unlockedId);
-            showToast('Compra confirmada! Obra desbloqueada.');
-        }
-
-        // Inicialização
         updateWatchlistBadge();
         renderCatalog();
     </script>
