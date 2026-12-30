@@ -427,6 +427,10 @@
         let usersDB = JSON.parse(localStorage.getItem('animahub_v2_users')) || [];
         let currentUser = JSON.parse(localStorage.getItem('animahub_v2_current_user')) || null;
         let reportsDB = JSON.parse(localStorage.getItem('animahub_v2_reports')) || [];
+        let subscribedCreators = JSON.parse(localStorage.getItem('animahub_v2_subscriptions')) || [];
+        let creatorFollowerOffsets = JSON.parse(localStorage.getItem('animahub_v2_creator_counts')) || {};
+        let playbackProgress = JSON.parse(localStorage.getItem('animahub_v2_playback')) || {};
+        let tipsDB = JSON.parse(localStorage.getItem('animahub_v2_tips')) || [];
 
         let currentFilter = 'inicio';
         let currentSearch = '';
@@ -456,6 +460,10 @@
             localStorage.setItem('animahub_v2_reports', JSON.stringify(reportsDB));
             if (currentUser) localStorage.setItem('animahub_v2_current_user', JSON.stringify(currentUser));
             else localStorage.removeItem('animahub_v2_current_user');
+            localStorage.setItem('animahub_v2_subscriptions', JSON.stringify(subscribedCreators));
+            localStorage.setItem('animahub_v2_creator_counts', JSON.stringify(creatorFollowerOffsets));
+            localStorage.setItem('animahub_v2_playback', JSON.stringify(playbackProgress));
+            localStorage.setItem('animahub_v2_tips', JSON.stringify(tipsDB));
             updateWatchlistBadge();
             renderAuthHeader();
         }
@@ -474,6 +482,46 @@
             return mb >= 1 ? `${mb.toFixed(1)} MB` : `${(b / 1024).toFixed(0)} KB`;
         }
         function isPaidLocked(a) { return a.accessType === 'pago' && Number(a.price) > 0 && !unlockedIds.includes(a.id); }
+
+        function getCreatorSubscriberCount(creatorName) {
+            const key = (creatorName || '').toLowerCase();
+            const isSub = subscribedCreators.includes(key);
+            const base = creatorFollowerOffsets[key] ?? 120;
+            return base + (isSub ? 1 : 0);
+        }
+
+        function toggleSubscribeCreator(creatorName) {
+            if (!creatorName) return;
+            const key = creatorName.toLowerCase();
+            if (creatorFollowerOffsets[key] === undefined) creatorFollowerOffsets[key] = 120;
+            const idx = subscribedCreators.indexOf(key);
+            if (idx > -1) {
+                subscribedCreators.splice(idx, 1);
+                showToast(`Inscrição removida de ${creatorName}.`);
+            } else {
+                subscribedCreators.push(key);
+                showToast(`Inscrito no canal ${creatorName}!`);
+            }
+            saveState();
+            renderCatalog();
+            if (currentAnimeId) updateModalSubscribeButton();
+        }
+
+        function sendCreatorTip(amount) {
+            const anime = animes.find(a => a.id === currentAnimeId);
+            if (!anime) return;
+            const value = Number(amount) || 5;
+            tipsDB.push({
+                id: 'tip-' + Date.now(),
+                animeId: anime.id,
+                creator: anime.studio || 'Criador',
+                amount: value,
+                by: currentUser ? currentUser.email : 'visitante',
+                date: new Date().toISOString()
+            });
+            saveState();
+            showToast(`Apoio de ${formatBRL(value)} registrado (simulação local; use webhook no backend).`);
+        }
 
         function showToast(msg) {
             const toast = document.getElementById('toast');
@@ -710,32 +758,32 @@
                 : '';
 
             return `
-                <article onclick="openDetailModal('${anime.id}')" class="group relative bg-[#111111] rounded-2xl overflow-hidden border border-[#242424] hover:border-brand transition-all duration-300 hover:-translate-y-1.5 cursor-pointer flex flex-col shrink-0 w-[210px] sm:w-[230px]">
-                    <div class="relative aspect-[3/4] w-full ${anime.coverUrl ? '' : 'bg-gradient-to-br ' + (anime.gradient || 'from-red-950 via-neutral-950 to-[#050505]')} overflow-hidden p-4 flex flex-col justify-between" style="${coverBgStyle}">
-                        ${anime.coverUrl ? '' : `<span class="absolute -right-3 -top-3 text-7xl font-black text-white/[0.06] select-none pointer-events-none">${initials}</span>`}
-                        <div class="relative z-10 flex items-start justify-between gap-2">
-                            <div class="flex flex-col gap-1.5 items-start">
-                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md ${isFilme ? 'bg-white/15 text-neutral-100 border border-white/20' : 'bg-brand/25 text-red-200 border border-brand/40'}">${isFilme ? 'Filme' : 'Série'}</span>
+                <article onclick="openDetailModal('${anime.id}')" class="group relative bg-[#111111] rounded-xl overflow-hidden border border-[#242424] hover:border-brand transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col shrink-0 w-[164px] sm:w-[180px]">
+                    <div class="relative aspect-square w-full ${anime.coverUrl ? '' : 'bg-gradient-to-br ' + (anime.gradient || 'from-red-950 via-neutral-950 to-[#050505]')} overflow-hidden p-3 flex flex-col justify-between" style="${coverBgStyle}">
+                        ${anime.coverUrl ? '' : `<span class="absolute -right-2 -top-2 text-5xl font-black text-white/[0.06] select-none pointer-events-none">${initials}</span>`}
+                        <div class="relative z-10 flex items-start justify-between gap-1.5">
+                            <div class="flex flex-col gap-1 items-start">
+                                <span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded ${isFilme ? 'bg-white/15 text-neutral-100 border border-white/20' : 'bg-brand/25 text-red-200 border border-brand/40'}">${isFilme ? 'Filme' : 'Série'}</span>
                                 ${accessBadge}
                             </div>
-                            <button onclick="event.stopPropagation(); toggleWatchlist('${anime.id}');" class="w-8 h-8 rounded-lg bg-black/60 hover:bg-brand text-white flex items-center justify-center border border-white/10 shrink-0">
-                                <i data-lucide="${inList ? 'bookmark-check' : 'bookmark'}" class="w-4 h-4 ${inList ? 'fill-white' : ''}"></i>
+                            <button onclick="event.stopPropagation(); toggleWatchlist('${anime.id}');" class="w-7 h-7 rounded-lg bg-black/60 hover:bg-brand text-white flex items-center justify-center border border-white/10 shrink-0">
+                                <i data-lucide="${inList ? 'bookmark-check' : 'bookmark'}" class="w-3.5 h-3.5 ${inList ? 'fill-white' : ''}"></i>
                             </button>
                         </div>
                         <div class="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center z-10">
-                            <div class="w-12 h-12 rounded-full bg-brand text-white flex items-center justify-center shadow-lg shadow-brand/40">
-                                <i data-lucide="${isPaid && !isUnlocked ? 'lock' : 'play'}" class="w-5 h-5 ${isPaid && !isUnlocked ? '' : 'fill-white ml-0.5'}"></i>
+                            <div class="w-10 h-10 rounded-full bg-brand text-white flex items-center justify-center shadow-lg shadow-brand/40">
+                                <i data-lucide="${isPaid && !isUnlocked ? 'lock' : 'play'}" class="w-4 h-4 ${isPaid && !isUnlocked ? '' : 'fill-white ml-0.5'}"></i>
                             </div>
                         </div>
                         <div class="relative z-10 mt-auto">
-                            <span class="inline-flex items-center gap-1 text-xs font-bold text-amber-400 bg-black/70 px-2 py-0.5 rounded-md mb-2">
-                                <i data-lucide="star" class="w-3 h-3 fill-amber-400"></i> ${Number(anime.rating).toFixed(1)}
+                            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-amber-400 bg-black/70 px-1.5 py-0.5 rounded mb-1">
+                                <i data-lucide="star" class="w-2.5 h-2.5 fill-amber-400"></i> ${Number(anime.rating).toFixed(1)}
                             </span>
-                            <h3 class="text-base font-extrabold text-white leading-snug line-clamp-2">${anime.title}</h3>
+                            <h3 class="text-sm font-extrabold text-white leading-tight line-clamp-2">${anime.title}</h3>
                         </div>
                     </div>
-                    <div class="p-3 flex items-center justify-between text-xs text-neutral-400 bg-[#111111] group-hover:bg-[#181818] transition-colors">
-                        <button type="button" onclick="event.stopPropagation(); filterByCreator('${(anime.studio || '').replace(/'/g, "\\'")}');" class="truncate pr-2 hover:text-white hover:underline text-left">${anime.studio || 'Independente'} • ${anime.year}</button>
+                    <div class="p-2.5 flex items-center justify-between text-[11px] text-neutral-400 bg-[#111111] group-hover:bg-[#181818] transition-colors">
+                        <button type="button" onclick="event.stopPropagation(); filterByCreator('${(anime.studio || '').replace(/'/g, "\\'")}');" class="truncate pr-1.5 hover:text-white hover:underline text-left">${anime.studio || 'Independente'}</button>
                         <span class="text-neutral-300 font-semibold shrink-0 flex items-center gap-1">
                             <i data-lucide="thumbs-up" class="w-3 h-3 text-brand"></i> ${likedIds.includes(anime.id) ? anime.likes + 1 : anime.likes}
                         </span>
@@ -816,40 +864,53 @@
                     `;
                 } else {
                     const communityControls = currentFilter === 'comunidade' ? `
-                        <div class="flex flex-wrap items-center gap-2 bg-[#111111] border border-[#262626] p-2.5 rounded-2xl">
-                            <div class="flex items-center gap-1.5">
-                                <button onclick="communityAccessFilter='todos'; renderCatalog();" class="px-3 py-1.5 rounded-xl text-xs font-bold ${communityAccessFilter === 'todos' ? 'bg-brand text-white' : 'text-neutral-400 hover:text-white'}">Todos</button>
-                                <button onclick="communityAccessFilter='gratis'; renderCatalog();" class="px-3 py-1.5 rounded-xl text-xs font-bold ${communityAccessFilter === 'gratis' ? 'bg-emerald-600 text-white' : 'text-neutral-400 hover:text-white'}">Gratuitos</button>
-                                <button onclick="communityAccessFilter='pago'; renderCatalog();" class="px-3 py-1.5 rounded-xl text-xs font-bold ${communityAccessFilter === 'pago' ? 'bg-brand text-white' : 'text-neutral-400 hover:text-white'}">Pagos</button>
-                            </div>
-                            <select onchange="communitySort=this.value; renderCatalog();" class="bg-[#050505] text-xs font-semibold text-neutral-200 px-3 py-1.5 rounded-xl border border-[#262626] focus:border-brand focus:outline-none">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <select onchange="communityAccessFilter = this.value; renderCatalog();" class="bg-[#111111] text-xs font-semibold text-neutral-200 px-3 py-2 rounded-xl border border-[#262626] focus:border-brand focus:outline-none">
+                                <option value="todos" ${communityAccessFilter === 'todos' ? 'selected' : ''}>Todos os acessos</option>
+                                <option value="gratis" ${communityAccessFilter === 'gratis' ? 'selected' : ''}>Gratuitos</option>
+                                <option value="pago" ${communityAccessFilter === 'pago' ? 'selected' : ''}>Pagos</option>
+                            </select>
+                            <select onchange="communitySort = this.value; renderCatalog();" class="bg-[#111111] text-xs font-semibold text-neutral-200 px-3 py-2 rounded-xl border border-[#262626] focus:border-brand focus:outline-none">
                                 <option value="recentes" ${communitySort === 'recentes' ? 'selected' : ''}>Mais recentes</option>
                                 <option value="curtidos" ${communitySort === 'curtidos' ? 'selected' : ''}>Mais curtidos</option>
-                                <option value="nota" ${communitySort === 'nota' ? 'selected' : ''}>Maior nota</option>
+                                <option value="nota" ${communitySort === 'nota' ? 'selected' : ''}>Melhor avaliados</option>
                             </select>
                         </div>
                     ` : '';
-
-                    const creatorChip = currentCreatorFilter ? `
-                        <button onclick="currentCreatorFilter=''; renderCatalog();" class="inline-flex items-center gap-1.5 text-xs font-bold bg-brand/15 text-brand border border-brand/30 px-3 py-1 rounded-full">
-                            Canal: ${currentCreatorFilter} <i data-lucide="x" class="w-3.5 h-3.5"></i>
-                        </button>
+                    const creatorBanner = currentCreatorFilter ? `
+                        <div class="bg-[#111111] border border-[#262626] rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-brand to-red-900 text-white font-black text-lg flex items-center justify-center shrink-0">
+                                    ${currentCreatorFilter.charAt(0).toUpperCase()}
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-black text-white">${currentCreatorFilter}</h3>
+                                    <p class="text-xs text-neutral-400">${filtered.length} ${filtered.length === 1 ? 'obra' : 'obras'} • ${getCreatorSubscriberCount(currentCreatorFilter)} inscritos</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button onclick="toggleSubscribeCreator('${currentCreatorFilter.replace(/'/g, "\\'")}')" class="px-4 py-2 rounded-xl text-xs font-black transition-colors ${subscribedCreators.includes(currentCreatorFilter.toLowerCase()) ? 'bg-[#1f1f1f] text-neutral-200 border border-[#333333]' : 'bg-brand hover:bg-brandHover text-white'}">
+                                    ${subscribedCreators.includes(currentCreatorFilter.toLowerCase()) ? 'Inscrito' : 'Inscrever-se'}
+                                </button>
+                                <button onclick="currentCreatorFilter=''; renderCatalog();" class="px-3 py-2 rounded-xl text-xs font-semibold text-neutral-400 hover:text-white bg-[#050505] border border-[#262626]">Limpar</button>
+                            </div>
+                        </div>
                     ` : '';
 
                     container.innerHTML = `
                         <section class="space-y-6">
+                            ${creatorBanner}
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                 <div class="flex flex-wrap items-center gap-2.5">
                                     <h2 class="text-2xl font-extrabold text-white flex items-center gap-2.5">
                                         <span class="w-1.5 h-6 bg-brand rounded-full"></span> ${titles[currentFilter]}
                                         <span class="text-sm font-medium text-neutral-400 ml-1">(${filtered.length})</span>
                                     </h2>
-                                    ${creatorChip}
                                 </div>
                                 ${communityControls}
                             </div>
-                            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5">
-                                ${filtered.map(a => createCardHTML(a).replace('w-[210px] sm:w-[230px]', 'w-full')).join('')}
+                            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5 sm:gap-4">
+                                ${filtered.map(a => createCardHTML(a).replace('w-[164px] sm:w-[180px]', 'w-full')).join('')}
                             </div>
                         </section>
                     `;
@@ -1044,9 +1105,9 @@
             const bgStyle = selectedCoverDataUrl ? `background-image: linear-gradient(to top, rgba(5,5,5,0.95), rgba(5,5,5,0.3)), url('${selectedCoverDataUrl}'); background-size: cover; background-position: center;` : '';
 
             preview.innerHTML = `
-                <article class="bg-[#111111] rounded-2xl overflow-hidden border border-[#262626] flex flex-col">
-                    <div class="relative aspect-[3/4] w-full ${selectedCoverDataUrl ? '' : 'bg-gradient-to-br from-red-950 via-neutral-950 to-[#050505]'} p-4 flex flex-col justify-between" style="${bgStyle}">
-                        <div class="flex flex-col gap-1.5 items-start">
+                <article class="bg-[#111111] rounded-xl overflow-hidden border border-[#262626] flex flex-col">
+                    <div class="relative aspect-square w-full ${selectedCoverDataUrl ? '' : 'bg-gradient-to-br from-red-950 via-neutral-950 to-[#050505]'} p-3 flex flex-col justify-between" style="${bgStyle}">
+                        <div class="flex flex-col gap-1 items-start">
                             <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-brand/25 text-red-200 border border-brand/40">${type === 'filme' ? 'Filme' : 'Série'}</span>
                             ${accessType === 'pago'
                                 ? `<span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md bg-amber-500 text-black">${formatBRL(priceVal)}</span>`
@@ -1237,7 +1298,27 @@
                 const blob = await getVideoBlob(anime.id);
                 if (blob) {
                     currentObjectUrl = URL.createObjectURL(blob);
-                    playerContainer.innerHTML = `<video class="w-full h-full bg-black" controls playsinline autoplay><source src="${currentObjectUrl}" type="${blob.type || 'video/mp4'}"></video>`;
+                    const savedTime = Number(playbackProgress[anime.id] || 0);
+                    playerContainer.innerHTML = `<video id="hubVideoPlayer" class="w-full h-full bg-black" controls playsinline autoplay><source src="${currentObjectUrl}" type="${blob.type || 'video/mp4'}"></video>`;
+                    const videoEl = document.getElementById('hubVideoPlayer');
+                    if (videoEl) {
+                        videoEl.addEventListener('loadedmetadata', () => {
+                            if (savedTime > 2 && savedTime < videoEl.duration - 2) {
+                                videoEl.currentTime = savedTime;
+                                showToast(`Retomando em ${Math.floor(savedTime)}s.`);
+                            }
+                        });
+                        videoEl.addEventListener('timeupdate', () => {
+                            if (videoEl.currentTime > 1) {
+                                playbackProgress[anime.id] = Math.floor(videoEl.currentTime);
+                                localStorage.setItem('animahub_v2_playback', JSON.stringify(playbackProgress));
+                            }
+                        });
+                        videoEl.addEventListener('ended', () => {
+                            delete playbackProgress[anime.id];
+                            localStorage.setItem('animahub_v2_playback', JSON.stringify(playbackProgress));
+                        });
+                    }
                 } else {
                     playerContainer.innerHTML = `<div class="w-full h-full flex items-center justify-center text-neutral-400 text-sm p-6 text-center">Arquivo de vídeo não encontrado neste navegador.</div>`;
                 }
@@ -1258,6 +1339,28 @@
             document.getElementById('modalViews').textContent = `${anime.views || 'Visualizações'} • ${anime.studio || 'Independente'}`;
             document.getElementById('modalStudio').textContent = anime.studio || 'Independente';
             document.getElementById('modalWhere').textContent = anime.where || 'Original';
+            const studioRow = document.getElementById('modalStudio').parentElement;
+            let subBtn = document.getElementById('modalSubscribeBtn');
+            if (!subBtn && studioRow) {
+                subBtn = document.createElement('button');
+                subBtn.id = 'modalSubscribeBtn';
+                subBtn.type = 'button';
+                subBtn.className = 'ml-2 px-2.5 py-1 rounded-lg text-[11px] font-black transition-colors';
+                studioRow.appendChild(subBtn);
+            }
+            let tipWrap = document.getElementById('modalTipWrap');
+            if (!tipWrap && studioRow) {
+                tipWrap = document.createElement('div');
+                tipWrap.id = 'modalTipWrap';
+                tipWrap.className = 'flex flex-wrap items-center gap-1.5 ml-auto';
+                tipWrap.innerHTML = `
+                    <span class="text-[11px] text-neutral-400">Apoiar:</span>
+                    <button type="button" onclick="sendCreatorTip(5)" class="px-2 py-0.5 rounded bg-[#1b1b1b] hover:bg-brand text-white text-[11px] font-bold border border-[#2c2c2c]">R$ 5</button>
+                    <button type="button" onclick="sendCreatorTip(15)" class="px-2 py-0.5 rounded bg-[#1b1b1b] hover:bg-brand text-white text-[11px] font-bold border border-[#2c2c2c]">R$ 15</button>
+                `;
+                studioRow.appendChild(tipWrap);
+            }
+            updateModalSubscribeButton();
             document.getElementById('modalTags').innerHTML = anime.genres.map(g => `<span class="text-[11px] text-neutral-300 bg-black/50 border border-[#262626] px-2 py-0.5 rounded-md">#${g}</span>`).join('');
 
             const synopsisEl = document.getElementById('modalSynopsis');
@@ -1287,6 +1390,20 @@
             document.getElementById('modalLikeCount').textContent = (isLiked ? anime.likes + 1 : anime.likes).toLocaleString('pt-BR');
             const inList = watchlist.includes(currentAnimeId);
             document.getElementById('modalWatchlistText').textContent = inList ? 'Na Minha Lista' : 'Salvar na Lista';
+            updateModalSubscribeButton();
+        }
+
+        function updateModalSubscribeButton() {
+            const anime = animes.find(a => a.id === currentAnimeId);
+            const btn = document.getElementById('modalSubscribeBtn');
+            if (!anime || !btn) return;
+            const creator = anime.studio || 'Independente';
+            const isSub = subscribedCreators.includes(creator.toLowerCase());
+            btn.textContent = isSub ? `Inscrito (${getCreatorSubscriberCount(creator)})` : `Inscrever-se (${getCreatorSubscriberCount(creator)})`;
+            btn.className = isSub
+                ? 'ml-2 px-2.5 py-1 rounded-lg text-[11px] font-black bg-[#262626] text-neutral-200 border border-[#3a3a3a]'
+                : 'ml-2 px-2.5 py-1 rounded-lg text-[11px] font-black bg-brand hover:bg-brandHover text-white';
+            btn.onclick = () => toggleSubscribeCreator(creator);
         }
 
         function toggleDescription() {
@@ -1298,6 +1415,11 @@
 
         function closeDetailModal() {
             const modal = document.getElementById('detailModal');
+            const videoEl = document.getElementById('hubVideoPlayer');
+            if (videoEl && currentAnimeId && videoEl.currentTime > 1) {
+                playbackProgress[currentAnimeId] = Math.floor(videoEl.currentTime);
+                localStorage.setItem('animahub_v2_playback', JSON.stringify(playbackProgress));
+            }
             modal.classList.add('hidden'); modal.classList.remove('flex');
             document.getElementById('playerContainer').innerHTML = '';
             if (currentObjectUrl) { URL.revokeObjectURL(currentObjectUrl); currentObjectUrl = null; }
