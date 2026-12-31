@@ -445,6 +445,20 @@
         // ESTADO + PERSISTÊNCIA LOCAL
         // ==========================================
         let animes = JSON.parse(localStorage.getItem('animahub_v2_catalog')) || DEFAULT_ANIMES;
+
+        // Garante que as obras pagas padrão apareçam mesmo com cache antigo no navegador
+        const defaultPaidItems = DEFAULT_ANIMES.filter(d => d.accessType === 'pago');
+        let addedMissingPaid = false;
+        defaultPaidItems.forEach(item => {
+            if (!animes.some(a => a.id === item.id)) {
+                animes.push(item);
+                addedMissingPaid = true;
+            }
+        });
+        if (addedMissingPaid) {
+            localStorage.setItem('animahub_v2_catalog', JSON.stringify(animes));
+        }
+
         let watchlist = JSON.parse(localStorage.getItem('animahub_v2_watchlist')) || [];
         let likedIds = JSON.parse(localStorage.getItem('animahub_v2_likes')) || [];
         let commentsDB = JSON.parse(localStorage.getItem('animahub_v2_comments')) || DEFAULT_COMMENTS;
@@ -820,22 +834,24 @@
         }
 
         function createCarouselSection(title, items) {
-            if (!items.length) return '';
             const rowId = 'row-' + Math.random().toString(36).substring(2, 8);
+            const content = items.length
+                ? `<div id="${rowId}" class="flex gap-4 sm:gap-5 overflow-x-auto no-scrollbar pb-3 scroll-smooth">
+                        ${items.map(createCardHTML).join('')}
+                    </div>`
+                : `<div class="bg-white border border-neutral-200 rounded-xl p-6 text-sm text-neutral-500">Nenhuma produção nesta seção ainda.</div>`;
             return `
                 <section class="space-y-4">
                     <div class="flex items-center justify-between">
                         <h2 class="text-xl sm:text-2xl font-extrabold text-neutral-900 flex items-center gap-2.5">
                             <span class="w-1.5 h-6 bg-brand rounded-full"></span> ${title}
                         </h2>
-                        <div class="hidden sm:flex items-center gap-2">
+                        ${items.length ? `<div class="hidden sm:flex items-center gap-2">
                             <button onclick="scrollRow('${rowId}', -480)" class="w-8 h-8 rounded-lg bg-white hover:bg-brand text-neutral-700 hover:text-white border border-neutral-200 flex items-center justify-center transition-colors"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
                             <button onclick="scrollRow('${rowId}', 480)" class="w-8 h-8 rounded-lg bg-white hover:bg-brand text-neutral-700 hover:text-white border border-neutral-200 flex items-center justify-center transition-colors"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
-                        </div>
+                        </div>` : ''}
                     </div>
-                    <div id="${rowId}" class="flex gap-4 sm:gap-5 overflow-x-auto no-scrollbar pb-3 scroll-smooth">
-                        ${items.map(createCardHTML).join('')}
-                    </div>
+                    ${content}
                 </section>
             `;
         }
